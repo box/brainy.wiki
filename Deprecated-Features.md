@@ -17,3 +17,14 @@ This functionality is deprecated to discourage magical behavior and eliminate ap
 The left and right [delimiter strings](Delimiter-Strings) are exposed by `$smarty.ldelim` and `$smarty.rdelim`. This feature will be removed in future versions of Brainy. Consider using [other means of escaping](Basic-Syntax#escaping) instead, or writing a purpose-built plugin.
 
 This functionality is deprecated to eliminate confusion surrounding escaping template data.
+
+
+### Escape
+
+Some formats supported by the `escape` modifier are deprecated.
+
+- `hex` and `hexentity`: This functionality is deprecated due to its inability to deal with certain Unicode characters in a reliable way.
+- `urlpathinfo`: This functionality is deprecated because it exhibits strange and potentially unexpected behavior. The implementation is undocumented and does not account for all types of URLs.
+- `decentity`: This functionality is deprecated because it is undocumented, redundant, and based on another deprecated format (`hexentity`).
+- `nonstd`: The original purpose of this format is unclear and adds no tangible value to the project.
+- `javascript`: This format does not safely escape JavaScript and lulls the programmer into a false sense of security.
