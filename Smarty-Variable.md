@@ -2,6 +2,14 @@ The `$smarty` variable is a reserved variable in all templates. It stores inform
 
 ## Members
 
+### block.child
+
+`$smarty.block.child` contains the block text for the child template. See [template inheritance](Template-Inheritance) for more.
+
+### block.parent
+
+`$smarty.block.parent` contains the block text for the parent template. See [template inheritance](Template-Inheritance) for more.
+
 ### capture
 
 `$smarty.capture` contains information associated with the `{capture}` block.
@@ -26,6 +34,10 @@ The above will output the value of `bgcolor` as defined by the currently loaded 
 
 The above template code will return the value of `FOO`.
 
+### current_dir
+
+`$smarty.current_dir` contains the directory containing the currently rendering template.
+
 ### now
 
 `$smarty.now` is a UNIX timestamp representing the current time. Accessing this member will call `time()` every time.
@@ -37,6 +49,10 @@ The above template code will return the value of `FOO`.
 ### template
 
 `$smarty.template` contains the name of the current template.
+
+### version
+
+`$smarty.version` contains the version of Brainy used to compile the template.
 
 
 ## Deprecated Members
@@ -82,3 +98,15 @@ This feature is currently [deprecated](Deprecated-Features#request-variables).
 `$smarty.template_object` contains the currently rendering template object.
 
 This feature is currently [deprecated](Deprecated-Features#template-meta-access).
+
+### ldelim
+
+`$smarty.ldelim` contains the string used as the left [delimiter string](Delimiter-Strings).
+
+This feature is currently [deprecated](Deprecated-Features#magic-delimiter-string-access).
+
+### rdelim
+
+`$smarty.rdelim` contains the string used as the right [delimiter string](Delimiter-Strings).
+
+This feature is currently [deprecated](Deprecated-Features#magic-delimiter-string-access).
