@@ -150,10 +150,110 @@ Escape is used to escape values.
 mail [AT] example [DOT] com
 ```
 
-`urlpathinfo`, `decentity`, `nonstd`, `hex`, and `hexentity` formats are [deprecated](Deprecated-Features#escape).
+`javascript`, `urlpathinfo`, `decentity`, `nonstd`, `hex`, and `hexentity` formats are [deprecated](Deprecated-Features#escape).
 
-### 
-### 
-### 
-### 
-### 
+### from_charset
+
+Transcodes a string from a given charset to the internal charset. This is the opposite of [`to_charset`](#to_charset).
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| string | no | `'ISO-8859-1'` | The charset that the input is supposed to decode from. Any charset supported by [`mb_convert_encoding()`](http://us3.php.net/mb_convert_encoding) is acceptable. |
+
+
+### indent
+
+Indents a string on each line.
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| int | no | `4` | The number of characters to indent by. |
+| string | no | `' '` | The character used to indent. |
+
+
+### lower
+
+Returns the input in lowercase.
+
+### nl2br
+
+Converts line breaks to `<br />` tags. Equivalent to PHP's [`nl2br()`](http://us3.php.net/nl2br) function.
+
+```smarty
+{"foo\nbar"|nl2br} = foo<br />bar
+```
+
+
+### regex_replace
+
+This modifier implements PHP's [`preg_replace()`](http://us1.php.net/preg_replace). This feature [is deprecated](Deprecated-Features#regex_replace-modifier) and should not be used.
+
+
+### replace
+
+This modifier implements PHP's [`str_replace()`](http://us3.php.net/str_replace). This feature [is deprecated](Deprecated-Features#replace-modifier) and should not be used.
+
+
+### spacify
+
+This modifier inserts a space between every character.
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| string | no | `' '` | The character to insert between each character. |
+
+```smarty
+{"foobar"|spacify} = f o o b a r
+{"foobar"|spacify:"_"} = f_o_o_b_a_r
+```
+
+
+### string_format
+
+Applies string formatting to the input based on a string format. This uses formats accepted by PHP's [`sprintf()`](http://us1.php.net/sprintf) function.
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| string | yes | - | The format to use to format the string. |
+
+```smarty
+{123|string_format:"%d"} = 123
+{123.456789|string_format:"%.2f"} = 123.45
+```
+
+
+### strip
+
+Replaces all repeated spaces, line breaks, and tabs with a single space. This behaves the same as the `{strip}` block.
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| string | no | `' '` | The string to replace repeated whitespace with. |
+
+```smarty
+{"foo     bar"|strip} = foo bar
+{"foo     bar"|strip:"&nbsp;"} = foo&nbsp;bar
+```
+
+
+### strip_tags
+
+Strips any markup tags from the input. **You should NOT rely on this function to protect against XSS attacks.**
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| boolean | no | `true` | When set to `false`, tags are replaced by `''` instead of `' '`. |
+
+```smarty
+{"<b>Bold!</b><i>Italic!</i>"|strip_tags} =  Bold! Italic! 
+{"<b>Bold!</b><i>Italic!</i>"|strip_tags:false} = Bold!Italic!
+```
+
+
+### to_charset
+
+Transcodes the input from the internal charset to a given charset. This is the opposite of [`from_charset`](#from_charset).
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| string | no | `'ISO-8859-1'` | The charset that the input is supposed to encode to. Any charset supported by [`mb_convert_encoding()`](http://us3.php.net/mb_convert_encoding) is acceptable. |
