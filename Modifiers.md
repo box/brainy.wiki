@@ -1,0 +1,159 @@
+Modifiers are similar to functions, in that they accept a value and return a modified version of that value. Modifiers use a straightforward syntax:
+
+```smarty
+{$variable|modifier}
+```
+
+Modifiers can also take arguments, by separating arguments with colons:
+
+```smarty
+{$variable|modifier:1:"2"}
+```
+
+Note that modifiers have a higher precedence than binary operators, meaning they will only apply to the right-most component of an expression. For example:
+
+```smarty
+{4+5|cat:'1'}
+```
+
+The above will produce `55` rather than `91`. To avoid this behavior, use parentheses:
+
+```smarty
+{(4+5)|cat:'1'}
+```
+
+## Built-In Modifiers
+
+### capitalize
+
+Capitalizes the first letter of each word in the string.
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| boolean | no | `false` | Passing `true` will capitalize words with digits. |
+| boolean | no | `false` | Passing `true` will capitalize words with capital letters. |
+
+```smarty
+{"foo bar a1 zAp"|capitalize} = Foo Bar a1 zAp
+{"foo bar a1 zAp"|capitalize:true} = Foo Bar A1 zAp
+{"foo bar a1 zAp"|capitalize:true:true} = Foo Bar A1 ZAp
+```
+
+### cat
+
+Accepts a string and concatenates it with the first parameter.
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| string | no | `''` | The value is concatenated with the passed string. |
+
+```smarty
+{"foo"|cat} = foo
+{"foo"|cat:"bar"} = foobar
+```
+
+### count_characters
+
+Counts the number of characters in a value. This does not count whitespace by default.
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| boolean | no | `false` | Passing `true` will count whitespace characters. |
+
+```smarty
+{"foo bar"|count_characters} = 6
+{"foo bar"|count_characters:true} = 7
+```
+
+### count_paragraphs
+
+Counts the number of paragraphs in a value. Paragraphs are spaced by two line breaks.
+
+```smarty
+{"foo\n\nbar"|count_paragraphs} = 2
+```
+
+### count_sentences
+
+Counts the number of sentences in a value. Sentences are separated with punctuation and whitespace (essentially `/[\.\?!] /`).
+
+```smarty
+{"The quick brown fox jumps over the lazy dog. Hello!"|count_sentences} = 2
+```
+
+
+### count_words
+
+Counts the number of words in a value. Words are delimited by whitespace.
+
+```smarty
+{"The quick brown fox jumps over the lazy dog. Hello!"|count_words} = 10
+```
+
+
+### date_format
+
+Formats a date and time into the output of [`strftime()`](http://us2.php.net/strftime). Acceptable input includes UNIX timestamps, [`DateTime` objects](http://us2.php.net/class.DateTime), or any other value parseable by [`strtotime`](http://us1.php.net/strtotime).
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| string | no | `'%b %e, %Y'` | The format for the date. |
+| string | no | - | The format for the date if the input is empty. |
+
+```smarty
+{$smarty.now|date_format} = Jun 23, 2014
+{$smarty.now|date_format:"%D"} = 06/23/2014
+```
+
+Note that for large websites, it may be desirable or necessary to provide your own date formatting modifier, since hard-coded date formats do not play well with internationalization.
+
+
+### default
+
+Returns the first parameter if the passed value is empty.
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| string | no | `''` | The default value to output. |
+
+```smarty
+{""|default:"foo"} = foo
+{""|default} =
+{"bar"|default:"foo"} = bar
+```
+
+
+### escape
+
+Escape is used to escape values.
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| string | no | `'html'` | The escape format to use. Available: `html`, `htmlall`, `url`, `urlpathinfo`, `quotes`, `hex`, `hexentity`, `javascript`, `mail` |
+| string | no | `'UTF-8'` | The character set to encode with. Any character set supported by [`htmlentities()`](http://us3.php.net/htmlentities) may be used. |
+| boolean | no | `true` | When set to `false`, HTML entities will not be double-encoded. Only applies to `html` and `htmlall` formats. |
+
+```smarty
+{"'Stiff Opposition to Switching to PHP'"|escape}
+&#039;Stiff Opposition to Switching to PHP&#039;
+
+{"'Stiff Opposition to Switching to PHP'"|escape:'htmlall'} {* escapes ALL html entities *}
+&#039;Stiff Opposition to Switching to PHP&#039;
+
+<a href="?title={"'Stiff Opposition to Switching to PHP'"|escape:'url'}">
+<a href="?title=%27Stiff%20Opposition%20to%20Switching%20to%20PHP%27">
+
+{"'Stiff Opposition to Switching to PHP'"|escape:'quotes'}
+\'Stiff Opposition to Switching to PHP\'
+
+{'mail@example.com'|escape:'mail'}
+mail [AT] example [DOT] com
+```
+
+`hex` and `hexentity` formats are [deprecated](Deprecated-Features#escape).
+
+### 
+### 
+### 
+### 
+### 
