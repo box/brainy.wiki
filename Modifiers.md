@@ -150,7 +150,7 @@ Escape is used to escape values.
 mail [AT] example [DOT] com
 ```
 
-`hex` and `hexentity` formats are [deprecated](Deprecated-Features#escape).
+`urlpathinfo`, `decentity`, `nonstd`, `hex`, and `hexentity` formats are [deprecated](Deprecated-Features#escape).
 
 ### 
 ### 
