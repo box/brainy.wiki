@@ -25,14 +25,12 @@ Hello, my name is {$name}!
 
 ### Members
 
-Members in PHP are accessed using the arrow operator (`->`). In Brainy, they can be accessed in this way, or using a C-style dot operator.
+Object members in PHP are accessed using the arrow operator (`->`). Array members can be accessed using the C-style `.` operator.
 
 ```smarty
-Their name is {$person.name}.<br>
-Their age is {$person->age}.
+Their name is {$person_array.name}.<br>
+Their age is {$person_object->age}.
 ```
-
-Both syntaxes are equivalent.
 
 
 ### Subscripts, Array Lookups
