@@ -22,6 +22,17 @@ The above will produce `55` rather than `91`. To avoid this behavior, use parent
 {(4+5)|cat:'1'}
 ```
 
+### Chaining
+
+Modifiers can be chained as you might expect:
+
+```smarty
+{$variable|modifier:123:false|another_modifier:"foo"}
+```
+
+Modifiers are applied left-to-right.
+
+
 ## Built-In Modifiers
 
 ### capitalize
@@ -257,3 +268,56 @@ Transcodes the input from the internal charset to a given charset. This is the o
 | Param Accepted | Required | Default | Purpose |
 |---|---|---|---|
 | string | no | `'ISO-8859-1'` | The charset that the input is supposed to encode to. Any charset supported by [`mb_convert_encoding()`](http://us3.php.net/mb_convert_encoding) is acceptable. |
+
+
+### truncate
+
+Truncates a string to a character length.
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| int | no | `80` | The length to truncate the input to. |
+| string | no | `'...'` | A suffix to apply to the string when it exceeds the max length. |
+| boolean | no | `false` | When `true`, the string will not be truncated at word boundaries. |
+| boolean | no | `false` | When `true`, the string will be truncated at middle of the string, rather than at the end. |
+
+```smarty
+{"01234567890123456789012345678901234567890123456789012345678901234567890123456789 foo"|truncate}
+01234567890123456789012345678901234567890123456789012345678901234567890123456789
+
+{"foo bar"|truncate:5} = foo...
+{"foo bar"|truncate:5:"!"} = foo!
+{"foo bar"|truncate:5:"!":true} = foo b!
+{"foo bar"|truncate:5:"...":true} = fo...ar
+```
+
+
+### unescape
+
+Decodes `entity`, `html`, `htmlall`, and `url` escaped strings.
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| string | no | `'html'` | The format to unescape from. Available: `html`, `htmlall`, `entity`, `url` |
+| string | no | `'UTF-8'` | The character set to pass to the unescape function. Any charset supported by [`htmlentities()`](http://us2.php.net/htmlentities) is acceptable. |
+
+```smarty
+{"Foo &amp;amp; Bar"|unescape} = Foo &amp; Bar
+{"hello%20world"|unescape:"url"} = hello world
+```
+
+
+### upper
+
+Converts the input to uppercase.
+
+
+### wordwrap
+
+Wraps the input to a certain column width.
+
+| Param Accepted | Required | Default | Purpose |
+|---|---|---|---|
+| int | no | `80` | The number of characters to wrap the input at. |
+| string | no | `"\n"` | The string used to wrap the input. |
+| boolean | no | `false` | When set to `true`, the input will be wrapped at characters rather than words. |
