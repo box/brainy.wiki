@@ -3,6 +3,7 @@ Variables in Brainy are scoped according to the template that they are declared 
 Each template sees the variables declared within itself and all variables declared in each template in the chain of templates leading back to PHP.
 
 ```php
+<?php
 // This will assign the string 'bar' to the variable 'foo'.
 // It will be available in all templates.
 $smarty->assign('foo', 'bar');
@@ -13,6 +14,7 @@ $smarty->assign('foo', 'bar');
 Data objects can be created that--when passed to the `display()` method--will override values in the global `Smarty` object scope. For example:
 
 ```php
+<?php
 $smarty->assign('myVar', 'original');
 
 $data = $smarty->createData();
@@ -29,6 +31,7 @@ $smarty->display('template.tpl', $data);
 Template objects can also be used to expose variables:
 
 ```php
+<?php
 $smarty->assign('myVar', 'original');
 
 // $tpl will NOT see myVar.
