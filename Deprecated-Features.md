@@ -28,3 +28,8 @@ Some formats supported by the `escape` modifier are deprecated.
 - `decentity`: This functionality is deprecated because it is undocumented, redundant, and based on another deprecated format (`hexentity`).
 - `nonstd`: The original purpose of this format is unclear and adds no tangible value to the project.
 - `javascript`: This format does not safely escape JavaScript and lulls the programmer into a false sense of security.
+
+
+### regex_replace Modifier
+
+The `regex_replace` modifier is deprecated because it discourages the separation of application logic and presentation.
