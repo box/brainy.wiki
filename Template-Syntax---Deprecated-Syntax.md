@@ -1,5 +1,3 @@
-## Deprecated Syntaxes
-
 ### Hash config variable lookups
 
 Config variables should not be accessed using the hash syntax. Using the `$smarty.config` object is preferred instead.
