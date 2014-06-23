@@ -135,10 +135,10 @@ Escape is used to escape values.
 
 ```smarty
 {"'Stiff Opposition to Switching to PHP'"|escape}
-&#039;Stiff Opposition to Switching to PHP&#039;
+&amp;#039;Stiff Opposition to Switching to PHP&amp;#039;
 
 {"'Stiff Opposition to Switching to PHP'"|escape:'htmlall'} {* escapes ALL html entities *}
-&#039;Stiff Opposition to Switching to PHP&#039;
+&amp;#039;Stiff Opposition to Switching to PHP&amp;#039;
 
 <a href="?title={"'Stiff Opposition to Switching to PHP'"|escape:'url'}">
 <a href="?title=%27Stiff%20Opposition%20to%20Switching%20to%20PHP%27">
