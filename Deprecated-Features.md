@@ -33,3 +33,8 @@ Some formats supported by the `escape` modifier are deprecated.
 ### regex_replace Modifier
 
 The `regex_replace` modifier is deprecated because it discourages the separation of application logic and presentation.
+
+
+### replace Modifier
+
+The `replace` modifier is deprecated because it discourages the separation of application logic and presentation.
