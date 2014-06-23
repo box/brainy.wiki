@@ -45,7 +45,7 @@ It is not recommended to update your `include_path` to include the Brainy source
 Once Brainy is in place, it should be usable by default. However, it may be necessary to update where Brainy pulls templates, puts compiled templates, and performs other actions. Each directory can be configured using the corresponding Smarty class property listed below.
 
 | Default Directory | Purpose | Property | Setter |
-|---|---|---|
+|---|---|---|---|
 | templates/ | Where templates are pulled from | `$smarty->template_dir` | `$smarty->setTemplateDir()` |
 | templates_c/ | Where compiled templates are stored | `$smarty->compile_dir` | `$smarty-> setCompileDir()` |
 | configs/ | Where configuration is stored | `$smarty->config_dir` | `$smarty->setConfigDir()` |
