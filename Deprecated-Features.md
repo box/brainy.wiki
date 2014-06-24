@@ -43,3 +43,14 @@ The `replace` modifier is deprecated because it discourages the separation of ap
 ### append Function
 
 The `{append}` function appends an item to an array in a template. This feature is deprecated because it discourages separation of application logic and presentation.
+
+
+### `{if}` and `{elseif}` Operators
+
+`is even by`, `is not even by`, `is odd by`, and `is not odd by` are deprecated for the following reasons:
+
+- Deceptive and confusing naming
+- Infrequently used
+- Confusing logic prevents readable code
+- Multiple ways to return the same value
+- Introduces some application logic into presentation
