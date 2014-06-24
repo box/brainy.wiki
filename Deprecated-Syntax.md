@@ -14,3 +14,14 @@ Tags should not be nested. Use assignments instead.
 ```
 
 This feature is deprecated to discourage application logic from being added to templates.
+
+
+### `=` operator assignment
+
+Assignment using `=` is deprecated. Use assignments instead.
+
+```smarty
+{$foo="bar"}
+```
+
+This feature is deprecated to simplify the Brainy syntax.
