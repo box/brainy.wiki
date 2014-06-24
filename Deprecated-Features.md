@@ -38,3 +38,8 @@ The `regex_replace` modifier is deprecated because it discourages the separation
 ### replace Modifier
 
 The `replace` modifier is deprecated because it discourages the separation of application logic and presentation.
+
+
+### append Function
+
+The `{append}` function appends an item to an array in a template. This feature is deprecated because it discourages separation of application logic and presentation.
