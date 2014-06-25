@@ -55,3 +55,8 @@ The `{append}` function appends an item to an array in a template. This feature 
 - Multiple ways to return the same value
 - Introduces some application logic into presentation
 - We could not for the life of us come up with a way to use this reasonably. #literallycanteven
+
+
+### include Attributes
+
+The `cache_lifetime`, `compile_id`, and `cache_id` attributes of the `{include}` function are deprecated. Templates should have no knowledge of their own caching state in Brainy.
