@@ -249,6 +249,7 @@ The [`{break}`](#break) and [`{continue}`](#continue) functions are allowed with
 Used to loop over PHP arrays of data.
 
 ```php
+<?php
 $smarty->assign('arrayVar', ['first', 'second', 'third']);
 $smarty->assign('mapVar', [
     'first'=>'hello',
@@ -354,21 +355,177 @@ See [`{call}`](#call) for examples.
 
 `is even by`, `is not even by`, `is odd by`, and `is not odd by` are [deprecated](Deprecated-Features).
 
-{include}
-{insert}
-{ldelim},{rdelim}
+```smarty
+{if $x == $y}
+  {$x} equals {$y}
+{else}
+  {$x} does not equal {$y}
+{/if}
+
+{if $x is div by 3 && $x is div by 5}
+  fizzbuzz
+{elseif $x is div by 3}
+  fizz
+{elseif $x is div by 5}
+  buzz
+{else}
+  {$x}
+{/if}
+
+```
+
+### include
+
+Includes another template in the current template.
+
+| Name | Param Accepted | Required | Default | Purpose |
+|---|---|---|---|---|
+| file | string | yes | - | Path of the file to include |
+| assign | string | no | - | If specified, the contents of the template will be assigned to a variable with this name |
+| cache_lifetime | int | no | - | Sets a cache lifetime of the template to this value |
+| compile_id | string,int | no | - | Compiles the template with this compile ID |
+| cache_id | string,int | no | - | Enable caching of the template using this cache ID |
+| scope | string | no | `'local'` | Defines the scope which variables in the template should be declared to. `'parent'`, `'root'`, and `'global'` are acceptable. |
+| [var ...] | mixed | no | - | Passes each additional attribute as a variable to the template |
+| caching | - | - | - | When specified, caching will be enabled for the template |
+| inline | - | - | - | When specified, the template will be compiled into the current template |
+
+`cache_lifetime`, `compile_id`, and `cache_id` are [deprecated](Deprecated-Features#include-attributes).
+
+```smarty
+This is "first.tpl".
+{include file="second.tpl"}
+```
+
+```smarty
+This is "second.tpl".
+```
+
+When `first.tpl` is executed, it will output the following:
+
+```
+This is "first.tpl".
+This is "second.tpl".
+```
+
+### ldelim
+
+Outputs the left delimiter string.
+
+
+### rdelim
+
+Outputs the right delimiter string.
+
+
+### literal
+
+The contents of this block will not be parsed or compiled.
+
+```smarty
 {literal}
-{section},{sectionelse}
-.index
-.index_prev
-.index_next
-.iteration
-.first
-.last
-.rownum
-.loop
-.show
-.total
-{setfilter}
-{strip}
-{while}
+{* This will be output! *}
+{$x} {$y}
+{/literal}
+```
+
+The above code will output the following:
+
+```
+{* This will be output! *}
+{$x} {$y}
+```
+
+
+### section and sectionelse
+
+Used for looping over sequentially indexed arrays of data. You should prefer the `{foreach}` function instead.
+
+| Name | Param Accepted | Required | Default | Purpose |
+|---|---|---|---|---|
+| name | string | yes | - | Name of the section |
+| loop | mixed | no | - | Data to iterate over |
+| start | int | no | `0` | Index to begin looping at. Negative values will be subtracted from the input length. |
+| step | int | no | `1` | The step value to iterate by |
+| max | int | no | - | The maximum number of iterations that the loop will make |
+| show | boolean | no | `true` | If set to `false`, the section will not be shown |
+
+The `{section}` function [is deprecated](Deprecated-Features#section-functions).
+
+Various properties are available on the section member (`$smarty.section.sectionName.propertyName`):
+
+- `index`: The current, zero-based index of the array.
+- `index_prev`: The previous, zero-based index of the array. On the first iteration, this is `-1`.
+- `index_next`: The next, zero-based index of the array. On the first iteration, this is the value of `step`. Subsequent iterations will contain `index` incremented by `step`.
+- `iteration`: The current, one-based index of the array.
+- `first`: Boolean indicating whether this is the first iteration of the array.
+- `last`: Boolean indicating whether this is the last iteration of the array.
+- `rownum`: An alias to `iteration`.
+- `loop`: The last index number iterated over. This can be used outside the `{section}` to determine how many items were iterated.
+- `show`: Boolean value indicating whether the section will be displayed. This does NOT behave the same as `@show` from `{foreach}`, as it can be affected by the `show` property.
+- `total`: The total number of iterations of the loop. This can be used outside the `{section}` to determine how many items were iterated.
+
+
+```php
+<?php
+$smarty->assign('arrVar', [123, 456, 789]);
+```
+
+```smarty
+{section name=firstSection loop=$arrVar}{$arrVar[firstSection]} {/section} = 123 456 789
+{section name=secondSection loop=$arrVar max=2}{$arrVar[secondSection]} {/section} = 123 456
+{section name=thirdSection loop=$arrVar stp=2}{$arrVar[thirdSection]} {/section} = 123 789
+
+`sectionelse` syntax:
+{section name=elseSection loop=$arrVar}
+  {$smarty.section.customer.index}: {$arrVar[firstSection]}
+{sectionelse}
+  No iteration took place!
+{/section}
+```
+
+
+### setfilter
+
+Allows the application of a modifier (or chain of modifiers) or template filter against a block of content. `{setfilter}` functions can be nested, but only the innermost `{setfilter}` will apply to any given piece of text.
+
+```smarty
+{setfilter upper}
+  This text will be made uppercase.
+{/setfilter}
+
+{setfilter upper}
+  This text will be made uppercase.
+  {setfilter lower}
+    This text will be made lowercase, despite being inside `upper`.
+  {/setfilter}
+{/setfilter}
+```
+
+`{setfilter}` does not have an effect on included templates.
+
+Template instance filter run in the following order:
+- modifiers
+- `default_modifier`
+- `$escape_html`
+- registered variable filters
+- autoloaded variable filters
+- template instance's variable filters
+
+Everything after `default_modifier` can be disabled with the `nofilter` flag.
+
+
+### strip
+
+Removes whitespace from the template content. This is done at compile time, and consequently does not apply to variables used in the template.
+
+
+### while
+
+Loops until the provided condition is false. Uses the same comparison operators as `{if}` and `{elseif}`.
+
+```smarty
+{while $foo}
+  $foo is still {$foo}
+{/while}
+```
