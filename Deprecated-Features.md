@@ -76,3 +76,10 @@ The `escape`, `values`, `output`, and `assign` options are deprecated.
 - `assign` is deprecated as its behavior is redundant. Use a `{capture}` function instead.
 
 Additionally, the `extra` and `strict` attributes are deprecated.
+
+
+### html_options Attributes
+
+The `values` and `output` options are deprecated. They are deprecated in favor of `options`. Use `options` instead.
+
+Additionally, the `extra` and `strict` attributes are deprecated.
