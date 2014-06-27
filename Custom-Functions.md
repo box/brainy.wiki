@@ -209,8 +209,88 @@ $smarty->assign(
 
 
 ### html_select_date
+
+This feature is [deprecated](Deprecated-Features#deprecated-html-functions) and **should not be used**.
+
+
 ### html_select_time
+
+This feature is [deprecated](Deprecated-Features#deprecated-html-functions) and **should not be used**.
+
+
 ### html_table
+
+Outputs a HTML table. This feature is [deprecated](Deprecated-Features#deprecated-html-functions).
+
+| Name | Param Accepted | Required | Default | Purpose |
+|---|---|---|---|---|
+| loop | array | yes | - | Array of data to loop over |
+| cols | mixed | no | `3` | Number of columns in the table, or a comma-separated list of column heading names, or an array of column heading names. |
+| rows | int | no | `''` | Number of rows in the table |
+| inner | string | no | `'cols'` | Direction of consecutive elements in the loop-array to be rendered. `cols` renders elements column-by-column, `rows` renders row-by-row |
+| caption | string | no | `''` | Text to be used for a `<caption>` element |
+| table_attr | string | no | `'border="1"'` | Attributes to add on `<table>`s |
+| th_attr | string | no | `''` | Attributes to add on `<th>`s |
+| tr_attr | string | no | `''` | Attributes to add on `<tr>`s |
+| td_attr | string | no | `''` | Attributes to add on `<td>`s |
+| trailpad | string | no | `'&amp;nbsp;'` | Value to pad the trailing cells with, if they exist |
+| hdir | string | no | `'right'` | Direction of each row to be rendered. `right` renders left-to-right, `left` renders the reverse. |
+| vdir | string | no | `'down'` | Direction of each column to be rendered. `down` renders top-to-bottom, `up` renders the reverse. |
+
+
 ### mailto
+
+This feature is [deprecated](Deprecated-Features#deprecated-html-functions) and **should not be used**. This code can generate inline JavaScript, which can cause potential problems or even introduce the possibility of a security vulnerability.
+
+
 ### math
+
+This feature is [deprecated](Deprecated-Features#deprecated-html-functions) and **should not be used**. It 
+
+
 ### textformat
+
+Formats text.
+
+
+| Name | Param Accepted | Required | Default | Purpose |
+|---|---|---|---|---|
+| style | array | no | - | Preset style |
+| indent | int | no | 0 | Number of characters to indent each line by |
+| indent_first | int | no | 0 | Number of characters to indent the first line of a paragram by |
+| indent_char | string | no | `' '` | Characters to indent using |
+| wrap | int | no | 80 | Characters to wrap lines at |
+| wrap_char | string | no | `"\n"` | Character to wrap lines using |
+| wrap_cut | boolean | no | `false` | When set to `true`, lines will be wrapped at the character limit rather than at a word boundary |
+| assign | string | no | - | When set, the variable whose name is listed in this attribute will be assigned the output of this function |
+
+Existing line breaks will be converted to spaces, unless they are a pair (marking a paragraph boundary).
+
+
+```smarty
+{textformat wrap=20}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam sit amet sodales ante, sed elementum nisl. Cras dictum at neque eget tempor.
+{/textformat}
+
+Lorem ipsum dolor
+sit amet,
+consectetur
+adipiscing elit.
+Nullam sit amet
+sodales ante, sed
+elementum nisl.
+Cras dictum at
+neque eget
+tempor.
+```
+
+```smarty
+{textformat wrap=50 indent_first=4}
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam sit amet sodales ante, sed elementum nisl. Cras dictum at neque eget tempor.
+{/textformat}
+
+    Lorem ipsum dolor sit amet, consectetur
+adipiscing elit. Nullam sit amet sodales ante,
+sed elementum nisl. Cras dictum at neque eget
+tempor.
+```
