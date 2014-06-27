@@ -83,3 +83,5 @@ Additionally, the `extra` and `strict` attributes are deprecated.
 The `values` and `output` options are deprecated. They are deprecated in favor of `options`. Use `options` instead.
 
 Additionally, the `extra` and `strict` attributes are deprecated.
+
+The ability to nest arrays to create `<optgroup>` elements is deprecated, as it is a poorly defined feature. Generate `<optgroup>` elements manually instead.
