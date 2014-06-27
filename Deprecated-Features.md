@@ -85,3 +85,14 @@ The `values` and `output` options are deprecated. They are deprecated in favor o
 Additionally, the `extra` and `strict` attributes are deprecated.
 
 The ability to nest arrays to create `<optgroup>` elements is deprecated, as it is a poorly defined feature. Generate `<optgroup>` elements manually instead.
+
+
+### html_radios Attributes
+
+The `escape`, `values`, `output`, and `assign` options are deprecated.
+
+- `escape`: This attribute is deprecated, since disabling it opens potential security vulnerabilities. Write custom checkbox code instead.
+- `values` and `output` are deprecated in favor of `options`. Use `options` instead.
+- `assign` is deprecated as its behavior is redundant. Use a `{capture}` function instead.
+
+Additionally, the `extra` and `strict` attributes are deprecated.
