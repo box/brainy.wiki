@@ -67,6 +67,21 @@ The `cache_lifetime`, `compile_id`, and `cache_id` attributes of the `{include}`
 The `{section}` function is deprecated, as it is made redundant by `{for}`, `{foreach}` and `{while}`.
 
 
+## Deprecated HTML Functions
+
+The following functions are deprecated and should not be used:
+
+- `html_select_date`
+- `html_select_time`
+- `html_table`
+
+These functions provide little value over manually building their respective data structures. Further, they make their associated code significantly harder to debug and maintain, and obfuscate the original design intention.
+
+The behavior of these functions is complex and poorly defined. Use them at your own risk. They are included in Brainy for compatibility purposes only.
+
+Some additional functions have had their attributes deprecated:
+
+
 ### html_checkboxes Attributes
 
 The `escape`, `values`, `output`, and `assign` options are deprecated.
@@ -96,14 +111,3 @@ The `escape`, `values`, `output`, and `assign` options are deprecated.
 - `assign` is deprecated as its behavior is redundant. Use a `{capture}` function instead.
 
 Additionally, the `extra` and `strict` attributes are deprecated.
-
-
-### Deprecated HTML Functions
-
-The following functions are deprecated and should not be used:
-
-- `html_select_date`
-- `html_select_time`
-- `html_table`
-
-These functions provide little value over manually building their respective data structures. Further, they make their associated code significantly harder to debug and maintain, and obfuscate the original design intention.
