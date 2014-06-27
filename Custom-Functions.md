@@ -63,6 +63,25 @@ Alternates a set of values
 
 
 ### html_checkboxes
+
+Outputs a HTML checkbox group using the provided data.
+
+| Name | Param Accepted | Required | Default | Purpose |
+|---|---|---|---|---|
+| name | string | no | `'checkbox'` | Name of the checkbox list |
+| values | array | yes | - | Array of values for the checkboxes. Not required if `options` is set. |
+| output | array | yes | - | Array of labels for the checkboxes. Not required if `options` is set. |
+| selected | mixed | no | `''` | The selected value (`string` or object with `_toString` method) or an array of selected values |
+| options | array | yes | - | An associative array of labels and values, where the keys are the values. Not required if `values` and `output` are used. |
+| separator | string | no | `''` | The separator to delimit checkboxes with |
+| assign | string | no | `''` | When set, the markup for the checkboxes will be assigned to the variable named in this attribute |
+| labels | boolean | no | `true` | When `true`, `<label>` tags are added to the output |
+| label_ids | boolean | no | `false` | When `true`, `id=""` attributes are added to the `<label>` and `<input>` tags. |
+| escape | boolean | no | `true` | Escapes the labels and content when set to `true` |
+
+The `escape`, `values`, `output`, and `assign` options are [deprecated](Deprecated-Features#html_checkboxes-attributes).
+
+
 ### html_image
 ### html_options
 ### html_radios
