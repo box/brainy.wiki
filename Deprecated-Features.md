@@ -111,3 +111,18 @@ The `escape`, `values`, `output`, and `assign` options are deprecated.
 - `assign` is deprecated as its behavior is redundant. Use a `{capture}` function instead.
 
 Additionally, the `extra` and `strict` attributes are deprecated.
+
+
+## Deprecated Helper Functions
+
+### mailto
+
+This function is deprecated because it can generate inline JavaScript, which can cause potential problems or even introduce the possibility of a security vulnerability. Additionally, the protection scheme that it uses is ineffective against modern spam spiders.
+
+
+### math
+
+This function is deprecated because it includes potentially unsafe `eval()`-based logic and **will be removed** in future versions of Brainy.
+
+Use the built-in support for binary operators in Brainy instead.
+
