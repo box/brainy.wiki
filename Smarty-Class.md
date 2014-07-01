@@ -16,7 +16,7 @@ The following is a list of class variables available on the `Smarty` class.
 | compile_dir | private | string | `'./templates_c'` | The name of a the directory where compiled template are stored. You should access this via `getCompileDir` and `setCompileDir`. This path must be writeable. |
 | compile_id | public | string, null | `null` | A unique identifier for compiled templates. Setting this to a unique value allows multiple compiled versions of the same template. |
 | compile_locking | public | boolean | `true` | When `true`, concurrent template compilation is disabled. |
-| compiler_class | public | string | `'Smarty_Internal_SmartyTemplateCompiler'` | The name of the class used to compile templates. It is not recommended that you change this value. |
+| compiler_class | public | string | - | This feature is [deprecated](Deprecated-Features#compiler_class) and should not be used. |
 | config_booleanize | public | boolean | `true` | When `true`, config values of on/true/yes and off/false/no get converted to boolean values automatically rather than returning their string value. |
 | config_dir | public | string | `'./configs'` | The name of a the directory where config files are found. You should access this via `getConfigDir`, `setConfigDir`, and `addConfigDir`. |
 | config_overwrite | public | boolean | `true` | When `true`, repeated values in config files will overwrite previous config values with the same name. |
