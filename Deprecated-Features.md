@@ -5,6 +5,11 @@ The PHP superglobals (`$_GET`, `$_POST`, etc.) are exposed on the `$smarty` temp
 This functionality is deprecated to encourage separation of application logic and presentation.
 
 
+### use_include_path
+
+This feature is deprecated because it can cause incompatibility issues between environments and generally causes confusion. It is a source of problems.
+
+
 ### Template Meta-Access
 
 Access to the `$smarty.template_object` member is deprecated and will be eliminated in future versions of Brainy.
@@ -125,8 +130,3 @@ This function is deprecated because it can generate inline JavaScript, which can
 This function is deprecated because it includes potentially unsafe `eval()`-based logic and **will be removed** in future versions of Brainy.
 
 Use the built-in support for binary operators in Brainy instead.
-
-
-### use_include_path
-
-This feature is deprecated because it can cause incompatibility issues between environments and generally causes confusion. It is a source of problems.
