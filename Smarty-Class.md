@@ -2,7 +2,7 @@
 
 The following is a list of class variables available on the `Smarty` class.
 
-| Member | Expected Type | Default | Purpose |
+| Member | Expected Type | Purpose |
 |----|----|----|----|
 | public $auto_literal = true | boolean | When `true`, [delimiter strings](Delimiter-Strings) will be ignored if they are surrounded by whitespace. |
 | public $autoload_filters = [] | array | A map of filter types (`string`) to arrays of filter names (`string[]`) to be loaded on every Brainy invocation |
