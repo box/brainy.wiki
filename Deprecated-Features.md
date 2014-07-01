@@ -15,6 +15,11 @@ This feature is deprecated because there is no formal definition for an acceptab
 This feature is deprecated because it can cause incompatibility issues between environments and generally causes confusion. It is a source of problems.
 
 
+### assignByRef
+
+The `assignByRef` method is deprecated, as its usefulness is extremely limited in PHP5. In cases where `assignByRef` *is* useful, its use discourages proper separation of presentation from application logic.
+
+
 ### Template Meta-Access
 
 Access to the `$smarty.template_object` member is deprecated and will be eliminated in future versions of Brainy.
