@@ -45,9 +45,9 @@ The following is a list of class variables available on the `Smarty` class.
 
 | Method | Returns | Purpose |
 |----|----|----|----|
-| public addConfigDir(string|array $dir, string $key) | - | Adds `$dir` to the list of directories that config files are searched for. `$key` provides an array key. |
-| public addPluginsDir(string|array $dir) | - | Adds `$dir` to the list of directories that plugins are searched for. |
-| public addTemplateDir(string|array $dir, string $key) | - | Adds `$dir` to the list of directories where templates are searched for. `$key` provides an array key. |
+| public addConfigDir(string\|array $dir, string $key) | - | Adds `$dir` to the list of directories that config files are searched for. `$key` provides an array key. |
+| public addPluginsDir(string\|array $dir) | - | Adds `$dir` to the list of directories that plugins are searched for. |
+| public addTemplateDir(string\|array $dir, string $key) | - | Adds `$dir` to the list of directories where templates are searched for. `$key` provides an array key. |
 | public append(mixed $var)<br>public append(string $varname, mixed $var, bool $merge=false) | - | Appends an element to an assigned array. If only an array is passed, it is expected to be an associative array mapping the name of the array to the value to append to it. If `$merge` is `true`, the array is merged instead of appended. |
 | public appendByRef(string $varname, mixed $var, bool $merge=false) | - | Performs the same action as `append`, but by reference. |
 | public assign(mixed $var)<br>public assign(string $varname, mixed $var) | - | Assigns `$var` to the variable in `$varname`. If an associative array is passed as the only parameter, it is a mapping of variables to assign to the values to assign to them. |
