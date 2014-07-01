@@ -5,6 +5,11 @@ The PHP superglobals (`$_GET`, `$_POST`, etc.) are exposed on the `$smarty` temp
 This functionality is deprecated to encourage separation of application logic and presentation.
 
 
+### compiler_class
+
+This feature is deprecated because there is no formal definition for an acceptable value. Further, the supporting code is liable to break between dot releases.
+
+
 ### use_include_path
 
 This feature is deprecated because it can cause incompatibility issues between environments and generally causes confusion. It is a source of problems.
