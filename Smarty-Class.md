@@ -3,7 +3,7 @@
 The following is a list of class variables available on the `Smarty` class.
 
 | Member | Visibility | Expected Type | Default | Purpose |
-|---|---|---|---|
+|----|----|----|----|----|
 | auto_literal | public | boolean | `true` | When `true`, [delimiter strings](Delimiter-Strings) will be ignored if they are surrounded by whitespace. |
 | autoload_filters | public | array | `[]` | A map of filter types (`string`) to arrays of filter names (`string[]`) to be loaded on every Brainy invocation |
 | cache_dir | private | string | `'./cache'` | The name of the directory where templates are cached. You should access this via `getCacheDir` and `setCacheDir`. This path must be writeable. |
