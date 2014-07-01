@@ -31,11 +31,11 @@ The following is a list of class variables available on the `Smarty` class.
 | public $escape_html = false | boolean | When `true`, all variables will be wrapped in `htmlspecialchars({$variable}, ENT_QUOTES, SMARTY_RESOURCE_CHAR_SET)` implicitly. Variables may use the `{$variable nofilter}` syntax to prevent this behavior. |
 | public $force_cache = false | boolean | When `true`, Brainy will never use the cached versions of templates, though cache files will continue to be generated if `$caching` specifies it. Do not use this in production. |
 | public $force_compile = false | boolean | When `true`, Brainy will never use the compiled versions of templates, though compiled files will continue to be generated. This overrides `$compile_check`. Do not use this in production. |
-| public $left_delimiter = { | string | The left [delimiter string](Delimiter-Strings). |
+| public $left_delimiter = '{' | string | The left [delimiter string](Delimiter-Strings). |
 | public $locking_timeout = 10 | int | The maximum amount of time that a cached template will lock for, when `$cache_locking` is set. |
 | public $merge_compiled_includes = false | boolean | When `true`, included templates will be compiled into the templates that they are included in. The [`{include}`](Functions#include) function has an attribute that allows this to be performed on a case-by-case basis. |
 | private $plugins_dir = './plugins' | string | The name of a the directory where plugin files are found. You should access this via `getPluginDir`, `setPluginDir`, and `addPluginDir`. |
-| public $right_delimiter = } | string | The right [delimiter string](Delimiter-Strings). |
+| public $right_delimiter = '}' | string | The right [delimiter string](Delimiter-Strings). |
 | private $template_dir = './templates' | string | The name of a the directory where plugin files are found. You should access this via `getTemplateDir`, `setTemplateDir`, and `addTemplateDir`. |
 | public $use_include_path = false | boolean | When `true`, the `include_path` will be respected for finding file resources. This feature is [deprecated](Deprecated-Features#use_include_path) and should not be used. |
 | public $use_sub_dirs = false | boolean | When `true`, subdirectories will be created within the cache and compile directories. This is useful for applications with very large numbers of templates, as it minimizes the number of files in each of the directories. This does not work when PHP's `safe_mode` is set to `on`. |
