@@ -126,3 +126,7 @@ This function is deprecated because it includes potentially unsafe `eval()`-base
 
 Use the built-in support for binary operators in Brainy instead.
 
+
+### use_include_path
+
+This feature is deprecated because it can cause incompatibility issues between environments and generally causes confusion. It is a source of problems.
