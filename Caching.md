@@ -53,3 +53,142 @@ $brainy->clearCache('my_template.tpl');
 // Clear the whole cache.
 $brainy->clearAllCache();
 ```
+
+
+## Multiple Caches
+
+Some methods in Brainy accept `$cache_id` and `$compile_id` parameters. These allow you to store multiple cached and compiled versions (respectively) in their own cache files. This can be useful, for instance, when the template is fetched from a non-deterministic resource or the cached version of a template may be different due to a plugin.
+
+```smarty
+{* my_template.tpl *}
+This is a template which might be different depending on some input.
+{non_deterministic_plugin input=$foo}
+```
+
+```php
+<?php
+$brainy = new Smarty();
+$brainy->caching = Smarty::CACHING_LIFETIME_CURRENT;
+// In this case, crazyResourceHandler sometimes produces different output.
+$brainy->register('crazyresource', 'crazyResourceHandler');
+
+$input = someInputSource();
+$brainy->assign('foo', $input);
+
+// Passing $input as the cache_id will make sure the cached version stays the same for the input.
+$brainy->display('crazyresource:my_template.tpl', $input);
+// Passing $input as the compile_id will make sure the compiled version stays the same for the input.
+$brainy->display('my_template.tpl', null, $input);
+
+// Clear the version of my_template.tpl with the cache_id of $input
+$brainy->clearCache('crazyresource:my_template.tpl', $input);
+```
+
+**Note:** In future versions of Brainy, cache and compile IDs will be combined into a single value.
+
+
+## Custom Caching Implementation
+
+Custom cache back-ends can be used to replace the default file cache backend. To add these, simply place a file named `cacheresource.cache_resource_name.php` (where `cache_resource_name` is the name of your backend) in your plugins directory. In the file, add a class which extends `Smarty_CacheResource_Custom`. For example:
+
+```php
+<?php
+
+/**
+ * Memcache CacheResource
+ *
+ * CacheResource Implementation based on the KeyValueStore API to use
+ * memcache as the storage resource for Smarty's output caching.
+ *
+ * Note that memcache has a limitation of 256 characters per cache-key.
+ * To avoid complications all cache-keys are translated to a sha1 hash.
+ *
+ * @package CacheResource-examples
+ * @author Rodney Rehm
+ */
+class Smarty_CacheResource_Memcache extends Smarty_CacheResource_KeyValueStore {
+    /**
+     * memcache instance
+     * @var Memcache
+     */
+    protected $memcache = null;
+    
+    public function __construct()
+    {
+        $this->memcache = new Memcache();
+        $this->memcache->addServer('127.0.0.1', 11211);
+    }
+    
+    /**
+     * Read values for a set of keys from cache
+     *
+     * @param array $keys list of keys to fetch
+     * @return array list of values with the given keys used as indexes
+     * @return boolean true on success, false on failure
+     */
+    protected function read(array $keys)
+    {
+        $_keys = $lookup = array();
+        foreach ($keys as $k) {
+            $_k = sha1($k);
+            $_keys[] = $_k;
+            $lookup[$_k] = $k;
+        }
+        $_res = array();
+        $res = $this->memcache->get($_keys);
+        foreach ($res as $k => $v) {
+            $_res[$lookup[$k]] = $v;
+        }
+        return $_res;
+    }
+    
+    /**
+     * Save values for a set of keys to cache
+     *
+     * @param array $keys list of values to save
+     * @param int $expire expiration time
+     * @return boolean true on success, false on failure
+     */
+    protected function write(array $keys, $expire=null)
+    {
+        foreach ($keys as $k => $v) {
+            $k = sha1($k);
+            $this->memcache->set($k, $v, 0, $expire);
+        }
+        return true;
+    }
+
+    /**
+     * Remove values from cache
+     *
+     * @param array $keys list of keys to delete
+     * @return boolean true on success, false on failure
+     */
+    protected function delete(array $keys)
+    {
+        foreach ($keys as $k) {
+            $k = sha1($k);
+            $this->memcache->delete($k);
+        }
+        return true;
+    }
+
+    /**
+     * Remove *all* values from cache
+     *
+     * @return boolean true on success, false on failure
+     */
+    protected function purge()
+    {
+        return $this->memcache->flush();
+    }
+}
+```
+
+To use this backend, simply reference it in `Smarty::$caching_type`:
+
+```php
+<?php
+$brainy = new Smarty();
+$brainy->caching_type = 'memcache'; // This should be the name of your caching resource.
+```
