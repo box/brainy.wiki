@@ -47,7 +47,7 @@ Once Brainy is in place, it should be usable by default. However, it may be nece
 | Default Directory | Purpose | Property | Setter |
 |---|---|---|---|
 | templates/ | Where templates are pulled from | `$smarty->template_dir` | `$smarty->setTemplateDir()` |
-| templates_c/ | Where compiled templates are stored | `$smarty->compile_dir` | `$smarty-> setCompileDir()` |
+| templates_c/ | Where compiled templates are stored | `$smarty->compile_dir` | `$smarty->setCompileDir()` |
 | configs/ | Where configuration is stored | `$smarty->config_dir` | `$smarty->setConfigDir()` |
 | cache/ | Where cached files are stored | `$smarty->cache_dir` | `$smarty->setCacheDir()` |
 
