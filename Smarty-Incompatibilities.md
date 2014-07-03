@@ -7,7 +7,7 @@
   - `{include_php}`
 - Backticks in template strings no longer function like PHP curly braces in double quotes.
 - Caching backends are removed (MySQL, Memcached).
-- `nocache` is hard-coded to `true`.
+- `nocache` is hard-coded to `true`. Caching in Brainy is strictly compilation, with few exceptions.
 
 ## Removed Syntax
 
