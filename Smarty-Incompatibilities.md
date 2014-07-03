@@ -11,6 +11,7 @@
 ## Removed Syntax
 
 - Assignment to members of the `$smarty` object using `=`: `{$smarty['foo']=$bar}`
+- Assignment to variables using `=` with attributes: `{$foo->bar=$zip scope="global"}`
 - Access to static classes from templates (all occurrences of the `::` operator)
 - Backticks in double-quoted strings no longer function like curly braces in double-quoted PHP strings.
 
