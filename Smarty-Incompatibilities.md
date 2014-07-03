@@ -5,7 +5,6 @@
   - PHP blocks: `{php}`
   - `{eval}`
   - `{include_php}`
-- Backticks in template strings no longer function like PHP curly braces in double quotes.
 - Caching backends are removed (MySQL, Memcached).
 - `nocache` is hard-coded to `true`. Caching in Brainy is strictly compilation, with few exceptions.
 
@@ -13,6 +12,7 @@
 
 - Assignment to members of the `$smarty` object using `=`: `{$smarty['foo']=$bar}`
 - Access to static classes from templates (all occurrences of the `::` operator)
+- Backticks in double-quoted strings no longer function like curly braces in double-quoted PHP strings.
 
 
 ## Removed Features
