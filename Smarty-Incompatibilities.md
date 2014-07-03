@@ -1,0 +1,25 @@
+- Inline and arbitrary PHP is disallowed for security reasons.
+  - PHP tags: `<?php ?>`
+  - Shorthand PHP tags: `<? ?>`
+  - ASP tags: `<% %>`
+  - PHP blocks: `{php}`
+  - `{eval}`
+  - `{include_php}`
+- Backticks in template strings no longer function like PHP curly braces in double quotes.
+- Caching backends are removed (MySQL, Memcached).
+- `nocache` is hard-coded to `true`.
+
+## Removed Syntax
+
+- Assignment to members of the `$smarty` object using `=`: `{$smarty['foo']=$bar}`
+- Access to static classes from templates (all occurrences of the `::` operator)
+
+
+## Removed Features
+
+- `{insert}` (a deprecated Smarty feature) is removed.
+- `{fetch}` is removed as it can result in unforeseen performance and security issues.
+- `{debug}` is removed as it can reveal sensitive information.
+  - URL-based debugging
+  - Debugging template
+- PHP template resources are removed: `$smarty->fetch('php:my_php_file.php')`
