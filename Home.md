@@ -5,7 +5,7 @@ If you're new to Brainy, you should check out the [Getting Started](Getting-Star
 **Looking for information on the `Smarty` class or other APIs?** See the [PHPDoc on the Github Pages site](https://gitenterprise.inside-box.net/pages/mbasta/brainy/index.html).
 
 
-## Useful Information:
+## Useful Information
 
 - [Basic Brainy Syntax](Basic-Syntax)
 - [Functions](Functions)
