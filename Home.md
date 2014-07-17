@@ -1,6 +1,6 @@
 If you're new to Brainy, you should check out the [Getting Started](Getting-Started) page. There, you'll find instructions on installation and implementation.
 
-**Having trouble getting Brainy integrated with your existing codebase?** Double-check the list of [Smarty incompatibilities](Smarty-Incompatibilities).
+**Having trouble getting Brainy integrated with your existing codebase?** Double-check the list of [Smarty incompatibilities](Differences-from-Smarty).
 
 **Looking for information on the `Smarty` class or other APIs?** See the [PHPDoc on the Github Pages site](https://gitenterprise.inside-box.net/pages/mbasta/brainy/index.html).
 
