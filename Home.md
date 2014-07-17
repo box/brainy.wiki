@@ -4,6 +4,8 @@ If you're new to Brainy, you should check out the [Getting Started](Getting-Star
 
 **Looking for information on the `Smarty` class or other APIs?** See the [PHPDoc on the Github Pages site](https://gitenterprise.inside-box.net/pages/mbasta/brainy/index.html).
 
+**Interested in hacking on Brainy?** Check out our instructions on [getting a local development environment set up](Hacking-on-Brainy).
+
 
 ## Useful Information
 
