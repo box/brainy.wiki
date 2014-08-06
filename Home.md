@@ -9,6 +9,6 @@ If you're new to Brainy, you should check out the [Getting Started](Getting-Star
 
 ## Useful Information
 
-- [Basic Brainy Syntax](Basic-Syntax)
-- [Functions](Functions)
-- [Modifiers](Modifiers)
+- [Basic Brainy Syntax](/mbasta/brainy/wiki/Basic-Syntax)
+- [Functions](/mbasta/brainy/wiki/Functions)
+- [Modifiers](/mbasta/brainy/wiki/Modifiers)
