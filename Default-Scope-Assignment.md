@@ -59,3 +59,5 @@ The following are affected:
 - `{math}`, when using the `assign` attribute
 - `{html_checkboxes}`, when using the `assign` attribute
 - `{textformat}`, when using the `assign` attribute
+
+This does NOT have an effect on `{section}`, `{for}`, `{foreach}`, `{while}`, or any other type of loop.
