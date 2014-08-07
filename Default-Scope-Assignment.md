@@ -11,6 +11,9 @@ $smarty = new Smarty();
 Smarty::$default_assign_scope = Smarty::SCOPE_ROOT;
 ```
 
+Note that if the scope of a variable is explicitly defined, such as with `assignGlobal()`, by passing a `$scope` argument to `assign()`, or using the `scope` attribute on the `{assign}` function, the explicitly defined scope takes precedence.
+
+
 ## Example
 
 Consider the following template:
