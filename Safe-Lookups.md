@@ -39,6 +39,7 @@ $brainy->safe_lookups = Smarty::LOOKUP_SAFE;
 
 There are a few exceptions to the normal behavior defined above. Lookups will not be made safe for `isset()` or `empty()`:
 
+```php
 <?php
 // {if isset($var.foo)}We found {$var.foo}{/if}
 $var = variable_lookup($smarty_template->variables, 'variable')->value;
