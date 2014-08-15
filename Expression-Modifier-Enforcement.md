@@ -39,4 +39,3 @@ A more elaborate system will require an explanation of why the string is safe.
 - Only the last modifier is considered. In the example above, `{$email|escape|capitalize}` would fail, as `escape` is not the last modifier in the modifier list.
 - Modifiers apply to print expressions only. It does not enforce other uses, like `$bar` in this example: `{assign var="foo" value=$bar}`
 - Enforcement is tested at compile time and does not affect runtime performance.
-- Modifiers are not enforced within `{capture}`, as output is not generated. You will still need to apply a modifier to print the captured content.
