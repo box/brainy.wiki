@@ -102,7 +102,7 @@ Smarty-style [backticks](http://www.smarty.net/docs/en/language.syntax.quotes.tp
 All numeric binary operators from PHP are supported within expressions. Bitwise binary operators are not supported.
 
 ```smarty
-{$left} time {$right} equals {$left*$right}
+{$left} times {$right} equals {$left*$right}
 ```
 
 It is recommended that binary operators be used sparingly.
