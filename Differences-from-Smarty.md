@@ -17,6 +17,7 @@
   - Debugging template
 - PHP template resources are removed: `$smarty->fetch('php:my_php_file.php')`
 
+
 ### Removed Syntax
 
 - Assignment to members of the `$smarty` object using `=`: `{$smarty['foo']=$bar}`
@@ -24,3 +25,8 @@
 - Convert scalars to arrays and append using `=`: `{$foo='not an array'}{$foo[]='trololo'}`
 - Access to static classes from templates (all occurrences of the `::` operator)
 - Backticks in double-quoted strings no longer function like curly braces in double-quoted PHP strings.
+
+
+### Unsupported Features
+
+- Loading templates relative to the current working directory is no longer supported.
