@@ -23,9 +23,3 @@
 - Convert scalars to arrays and append using `=`: `{$foo='not an array'}{$foo[]='trololo'}`
 - Access to static classes from templates (all occurrences of the `::` operator)
 - Backticks in double-quoted strings no longer function like curly braces in double-quoted PHP strings.
-
-
-## Added Features
-
-- `stripwhitespace` filter: This functions similarly to `trimwhitespace`, but does not strip HTML comments and does not account for HTML elements like `<pre>` or `<textarea>`. For many applications, these features are not necessary and using `stripwhitespace` instead of `trimwhitespace` can greatly improve performance.
-- The `Smarty` class has a `safe_lookups` member that gives control over Brainy's behavior when an undefined variable or array value is accessed.
