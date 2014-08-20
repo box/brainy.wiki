@@ -9,6 +9,7 @@
   - `{include_php}`
 - Caching backends are removed (MySQL, Memcached).
 - `nocache` is hard-coded to `true`. Caching in Brainy is strictly compilation, with few exceptions.
+- `{nocache}` is removed, as the `nocache` option is removed.
 - `{insert}` (a deprecated Smarty feature) is removed.
 - `{fetch}` is removed as it can result in unforeseen performance and security issues.
 - `{debug}` is removed as it can reveal sensitive information.
