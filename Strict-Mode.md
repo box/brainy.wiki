@@ -1,9 +1,25 @@
+Smarty has many features which may introduce risk. These risks may come from different sources:
+
+- External side effects
+- Data sources that bypass security features
+- Deprecated Smarty syntax or features
+- Ambiguous or hard-to-understand Smarty syntax
+
+Strict mode removes this risk by making usages of deprecated features throw compiler exceptions.
+
+
+## Using
+
 To enable strict mode, you can do any of the following:
 
 1. Set `Smarty::$strict_mode` to `true`. This enables strict mode universally.
 2. Add `{* strict mode *}` to the top of each template. This enables strict mode only on the templates on which it appears. It does not apply to included templates. The strict mode comment MUST appear before any other template construct, even `{extends}`.
 
-## Banned Syntax
+The first approach is good for new projects. The latter approach is more appropriate for existing projects that are being refactored.
+
+## Features of Strict Mode
+
+### Banned Syntax
 
 - `XOR` operator
 - `|@modifier`
@@ -26,7 +42,7 @@ To enable strict mode, you can do any of the following:
 - Assignments with attributes without using `{assign}`: `{$x=$y scope="global"}`
 
 
-## Banned Plugins
+### Banned Plugins
 
 - `append`
 - `textformat`
@@ -40,7 +56,7 @@ To enable strict mode, you can do any of the following:
 - `unescape`
 
 
-## Banned Special Variables
+### Banned Special Variables
 
 - `$smarty.cookies`
 - `$smarty.section`
