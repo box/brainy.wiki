@@ -28,6 +28,7 @@ To enable strict mode, you can do any of the following:
 
 ## Banned Plugins
 
+- `append`
 - `textformat`
 - `html_*`
 - `mailto`
@@ -35,4 +36,14 @@ To enable strict mode, you can do any of the following:
 - `debug_print_var`
 - `from_charset` and `to_charset` (templates should not be aware of encoding)
 - `noprint`
+- `section`
 - `unescape`
+
+
+## Banned Special Variables
+
+- `$smarty.cookies`
+- `$smarty.section`
+- `$smarty.get`, `$smarty.post`, `$smarty.request`, `$smarty.env`, `$smarty.server`, `$smarty.session`
+- `$smarty.template_object`
+- `$smarty.const`
