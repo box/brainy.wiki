@@ -13,7 +13,7 @@ Strict mode removes this risk by making usages of deprecated features throw comp
 To enable strict mode, you can do any of the following:
 
 1. Set `Smarty::$strict_mode` to `true`. This enables strict mode universally.
-2. Add `{* strict mode *}` to the top of each template. This enables strict mode only on the templates on which it appears. It does not apply to included templates. The strict mode comment MUST appear before any other template construct, even `{extends}`.
+2. Add `{* set strict *}` to the top of each template. This enables strict mode only on the templates on which it appears. It does not apply to included templates. The strict mode comment MUST appear before any other template construct, even `{extends}`.
 
 The first approach is good for new projects. The latter approach is more appropriate for existing projects that are being refactored.
 
