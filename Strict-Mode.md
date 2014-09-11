@@ -35,7 +35,6 @@ The first approach is good for new projects. The latter approach is more appropr
 - `{section}` tags
 - Dot syntax with expressions: `$foo.{$x+1}`
 - Dot syntax with variable indices: `$foo.$bar`
-- Numbers in hex format
 - `instanceof`, `is not div by`, `is not even`, `is even by`, `is not even by`, `is not odd`, `is odd by`, and `is not odd by`
 - Resource/stream access by `$zlib:y`
 - Block object tags
