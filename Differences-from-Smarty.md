@@ -25,6 +25,7 @@
 - Convert scalars to arrays and append using `=`: `{$foo='not an array'}{$foo[]='trololo'}`
 - Access to static classes from templates (all occurrences of the `::` operator)
 - Backticks in double-quoted strings no longer function like curly braces in double-quoted PHP strings.
+- Hexadecimal numbers are not supported.
 
 
 ### Unsupported Features
