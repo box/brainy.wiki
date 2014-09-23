@@ -49,4 +49,4 @@ Instructions will be provided after the scripts have run.
 
 ## Contribution Guidelines
 
-See the [contribution guidelines](/mbasta/brainy/blob/master/CONTRIBUTING.md) file to find out how to prepare contributions back to Brainy.
+See the [contribution guidelines](/box/brainy/blob/master/CONTRIBUTING.md) file to find out how to prepare contributions back to Brainy.
