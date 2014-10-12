@@ -27,7 +27,7 @@ Brainy requires an environment running the following:
 2. Require the `Smarty.class.php` file from the `/vendor/box/brainy/src/Brainy/` directory.
 
    ```php
-   require('vendor/box/brainy/src/Brainy/');
+   require('vendor/box/brainy/src/Brainy/Smarty.class.php');
    ```
    Note that support for comprehensive auto-loading and PHP namespaces is coming!
 
