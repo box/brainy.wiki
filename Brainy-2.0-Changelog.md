@@ -9,6 +9,7 @@ Caching was disabled in Brainy 1.0 and has been removed in Brainy 2.0. The follo
 - `$cache_id`
 - `$cache_locking`
 - `$locking_timeout`
+- `$caching_type`
 - `setCacheDir()`
 - `getCacheDir()`
 - `clearAllCache()`
@@ -21,6 +22,10 @@ Caching was disabled in Brainy 1.0 and has been removed in Brainy 2.0. The follo
 `SmartyBC`'s interface has not changed, but relevant methods are now no-ops.
 
 - `createTemplate` no longer has `$cache_id` in its signature.
+- `$cache_id` in `fetch()` and `display()`'s signatures is a no-op. These were not removed to minimize large compatibility issues.
+- The `caching` attribute on the `{include}` function is removed.
+
+Removed classes:
 
 - `Smarty_CacheResource` is removed.
 - `Smarty_Template_Cached` is removed.
@@ -28,7 +33,6 @@ Caching was disabled in Brainy 1.0 and has been removed in Brainy 2.0. The follo
 - `Smarty_CacheResource_KeyValueStore` is removed.
 - `Smarty_Internal_CacheResource_File` is removed.
 
-- The `caching` attribute on the `{include}` function is removed.
 
 ## Security
 
