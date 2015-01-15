@@ -2,6 +2,9 @@
 
 The following is a list of upcoming releases and the goals associated with each one. There is currently no timeline for release dates.
 
+### 2.0.0
+
+See the [Brainy 2.0 Changelog](Brainy-2.0-Changelog)
 
 ### 2.0.1
 
