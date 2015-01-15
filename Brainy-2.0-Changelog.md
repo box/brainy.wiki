@@ -29,7 +29,6 @@ Caching was disabled in Brainy 1.0 and has been removed in Brainy 2.0. The follo
 - `Smarty_Internal_CacheResource_File` is removed.
 
 - The `caching` attribute on the `{include}` function is removed.
-- 
 
 ## Security
 
