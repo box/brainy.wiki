@@ -1,0 +1,36 @@
+There are a number of breaking changes in Brainy 2.0 that you should be aware of:
+
+## Caching
+
+Caching was disabled in Brainy 1.0 and has been removed in Brainy 2.0. The following members have been removed from all public interfaces:
+
+- `$cache_lifetime`
+- `$force_cache`
+- `$cache_id`
+- `$cache_locking`
+- `$locking_timeout`
+- `setCacheDir()`
+- `getCacheDir()`
+- `clearAllCache()`
+- `clearCache()`
+- `isCached()`
+- `Smarty::CACHING_OFF`
+- `Smarty::CACHING_OFF`
+- `Smarty::CACHING_OFF`
+
+`SmartyBC`'s interface has not changed, but relevant methods are now no-ops.
+
+- `createTemplate` no longer has `$cache_id` in its signature.
+
+- `Smarty_CacheResource` is removed.
+- `Smarty_Template_Cached` is removed.
+- `Smarty_CacheResource_Custom` is removed.
+- `Smarty_CacheResource_KeyValueStore` is removed.
+- `Smarty_Internal_CacheResource_File` is removed.
+
+- The `caching` attribute on the `{include}` function is removed.
+- 
+
+## Security
+
+- `$direct_access_security` is removed. Brainy's behavior is now the equivalent of having this member set to `true` (the old default).
