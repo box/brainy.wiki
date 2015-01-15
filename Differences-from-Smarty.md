@@ -1,3 +1,5 @@
+See the [Brainy 2.0 Changelog](Brainy-2.0-Changelog) for more information on changes.
+
 ## Removed Features
 
 - Inline and arbitrary PHP is disallowed for security reasons.
