@@ -38,6 +38,7 @@ This functionality is deprecated to eliminate confusion surrounding escaping tem
 
 Some formats supported by the `escape` modifier are deprecated.
 
+- `htmlall` is considered unsafe and will be removed in [Brainy 2.0](Brainy-2.0-Changelog).
 - `hex` and `hexentity`: This functionality is deprecated due to its inability to deal with certain Unicode characters in a reliable way.
 - `urlpathinfo`: This functionality is deprecated because it exhibits strange and potentially unexpected behavior. The implementation is undocumented and does not account for all types of URLs.
 - `decentity`: This functionality is deprecated because it is undocumented, redundant, and based on another deprecated format (`hexentity`).
