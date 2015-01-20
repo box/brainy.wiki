@@ -1,6 +1,9 @@
+## Breaking Changes
+
 There are a number of breaking changes in Brainy 2.0 that you should be aware of:
 
-## Caching
+
+### Caching
 
 Caching was disabled in Brainy 1.0 and has been removed in Brainy 2.0. The following members have been removed from all public interfaces:
 
@@ -34,7 +37,12 @@ Removed classes:
 - `Smarty_Internal_CacheResource_File` is removed.
 
 
-## Security
+### Security
 
 - `$direct_access_security` is removed. Brainy's behavior is now the equivalent of having this member set to `true` (the old default).
 - The `htmlall` mode for `|escape` is removed.
+
+
+## Non-Breaking Changes
+
+- `{capture}` functions are compiled directly, leading to much more highly-optimized compiled templated.
