@@ -1,3 +1,10 @@
+## WARNING
+
+The caching layer described on this page is deprecated and was removed in [Brainy 2.0](Brainy-2.0-Changelog).
+
+
+## Overview
+
 Caching is a technique used by Brainy to improve the performance of template rendering times. Rather than parsing and rendering every template every time `fetch()` or `display()` is called, Brainy creates an optimized PHP version of each template on the first render, stores the compiled version, and uses the optimized code on each subsequent render. This has a very significant positive impact on performance.
 
 Unlike Smarty, Brainy uses a one-step caching process. This means that Brainy does not feature a `nocache` attribute on many functions, and data passed to the template is not saved between requests. "Caching" and "compiling" are merged into the same step, and it behaves transparently: a "cached" template will have the same behavior when it is requested whether it is cached or not.
