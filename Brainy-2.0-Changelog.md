@@ -43,6 +43,10 @@ Removed classes:
 - The `htmlall` mode for `|escape` is removed.
 
 
+### Other
+
+- `{strip}` has new [whitespace stripping rules](Whitespace-Stripping).
+
 ## Non-Breaking Changes
 
 - `{capture}` functions are compiled directly, leading to much more highly-optimized compiled templated.
