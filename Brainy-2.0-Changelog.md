@@ -47,6 +47,7 @@ Removed classes:
 
 - `{strip}` has new [whitespace stripping rules](Whitespace-Stripping).
 - The `display` argument to `fetch()` is a no-op. Use `display()` instead.
+- The `$smarty` variable cannot be overwritten externally.
 
 ## Non-Breaking Changes
 
