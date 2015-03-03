@@ -3,6 +3,11 @@
 There are a number of breaking changes in Brainy 2.0 that you should be aware of:
 
 
+### Registered Objects
+
+Registered objects and their associated syntax has been removed. Pass all values to templates explicitly using `assign()` or a similar method.
+
+
 ### Caching
 
 Caching was disabled in Brainy 1.0 and has been removed in Brainy 2.0. The following members have been removed from all public interfaces:
