@@ -39,6 +39,7 @@ Removed classes:
 
 ### Security
 
+- The `{math}` plugin is removed.
 - `$direct_access_security` is removed. Brainy's behavior is now the equivalent of having this member set to `true` (the old default).
 - The `htmlall` mode for `|escape` is removed.
 
