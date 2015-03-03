@@ -47,8 +47,6 @@ The first approach is good for new projects. The latter approach is more appropr
 - `textformat`
 - `html_*`
 - `mailto`
-- `math`
-- `debug_print_var`
 - `from_charset` and `to_charset` (templates should not be aware of encoding)
 - `noprint`
 - `section`
