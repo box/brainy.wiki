@@ -52,3 +52,4 @@ Removed classes:
 ## Non-Breaking Changes
 
 - `{capture}` functions are compiled directly, leading to much more highly-optimized compiled templated.
+- The `no_output_filter` parameter is removed from `fetch()`, but due to a bug in Smarty 3 this parameter was never used.
