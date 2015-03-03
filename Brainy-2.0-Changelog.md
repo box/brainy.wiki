@@ -5,7 +5,13 @@ There are a number of breaking changes in Brainy 2.0 that you should be aware of
 
 ### Registered Objects
 
-Registered objects and their associated syntax has been removed. Pass all values to templates explicitly using `assign()` or a similar method.
+Registered objects and their associated syntax has been removed. Pass all values to templates explicitly using `assign()` or a similar method. The following methods have been removed:
+
+- `registerObject()`
+- `unregisterObject()`
+- `getRegisteredObject()`
+
+...and all associated `SmartyBC` methods.
 
 
 ### Caching
