@@ -65,3 +65,8 @@ Removed classes:
 
 - `{capture}` functions are compiled directly, leading to much more highly-optimized compiled templated.
 - The `no_output_filter` parameter is removed from `fetch()`, but due to a bug in Smarty 3 this parameter was never used.
+
+
+### Strict Mode
+
+Brainy 2 includes [Strict Mode](Strict Mode), which helps allow developers to decrease the security footprint of their applications.
