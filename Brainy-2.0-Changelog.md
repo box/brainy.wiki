@@ -46,6 +46,7 @@ Removed classes:
 ### Other
 
 - `{strip}` has new [whitespace stripping rules](Whitespace-Stripping).
+- The `display` argument to `fetch()` is a no-op. Use `display()` instead.
 
 ## Non-Breaking Changes
 
