@@ -54,7 +54,9 @@ This result is safe, and does not pose a XSS risk.
 
 Sometimes, your PHP code generates rendered markup for you. For example, you might have a library that processes Markdown into HTML, or a script that converts at-mentions into links. While in some circumstances it may be possible to write a Brainy plugin to allow this transformation to take place in the template layer, this is not always possible.
 
-In order to facilitate this, the `|unsafe_noescape` modifier is provided. `|unsafe_noescape` is simply a pass-through: it tells Brainy that you understand the risk of outputting unsanitized markup directly to a template.
+In order to facilitate this, the `|unsafe_noescape` modifier is provided. In other languages, this is known as the `safe` function, or requires extra syntax ([Handlebars](http://handlebarsjs.com) uses [triple braces](http://handlebarsjs.com/#html-escaping)).
+
+`|unsafe_noescape` is simply a pass-through: it tells Brainy that you understand the risk of outputting unsanitized markup directly to a template.
 
 For example:
 
@@ -71,4 +73,51 @@ $brainy->assign('content', $renderedMarkup);
 </div>
 ```
 
-When used in conjunction with [expression modifier enforcement](https://github.com/box/brainy/wiki/Expression-Modifier-Enforcement), this can help ensure that no unsanitized data is ever sent to a user.
+When used in conjunction with [expression modifier enforcement](https://github.com/box/brainy/wiki/Expression-Modifier-Enforcement), this can help ensure that no unsanitized data is ever sent to a user. At Box, users of the `unsafe_noescape` modifier are required to leave a comment in the form `{* @NOESCAPE: ... *}` describing why `unsafe_noescape` is being used. This helps to ensure developers do not inadvertently misunderstand the use of `unsafe_noescape` on that line in the future.
+
+
+## Avoiding Sanitization Issues
+
+It's a common practice in a Smarty template to capture output using the `{capture}` plugin (essentially a wrapper around `ob_start()` and `ob_get_clean()`). This can be dangerous because the escaped output is stored back into the same scope that inherently contains unescaped output. For example:
+
+```smarty
+{capture assign="captured"}
+  This data is <b>captured</b>.
+{/capture}
+{* In order to preserve the <b> tags, we need to use unsafe_noescape *}
+{$captured|unsafe_noescape}
+```
+
+This can be risky, however. If the template becomes more complex, it can introduce vulnerabilities:
+
+```smarty
+{if !$userSuppliedData}
+  {capture assign="userSuppliedData"}
+    This data is <b>captured</b>.
+  {/capture}
+{/if}
+
+...
+
+{$userSuppliedData|unsafe_noescape} {* DANGER! There could be an XSS problem! *}
+```
+
+In the above code, if `$userSuppliedData` is already defined and isn't already sanitized, the unsanitized content will be exposed to the user.
+
+To avoid this, Brainy includes `{load}` and `{store}`. `{store}` performs the same behavior as `{capture assign="foo"}`, except the data is stored in an alternate scope that isn't exposed to anything other than `{load}`. For example, the above code would be better written as:
+
+```smarty
+{store to="emptyState"}
+  This data is <b>captured</b>.
+{/store}
+
+...
+
+{if $userSuppliedData}
+  {$userSuppliedData|escape} {* Proper escaping! :) *}
+{else}
+  {load from="emptyState"}
+{/if}
+```
+
+Using `{load}` and `{store}` is a great way to help encourage developers to avoid potentially risky patterns, and provides a way to avoid needing `|unsafe_noescape` to begin with.
