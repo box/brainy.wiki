@@ -97,6 +97,18 @@ Some sanitary data: {$unsanitaryData|htmlspecialchars}<br>
 Some more sanitary data: {$weirdUnsanitaryData|myCustomSanitizer}
 ```
 
+Note that Brainy will require you to escape any value that may have passed through a function or plugin that caused side effects. For instance:
+
+```smarty
+{$userValue|escape|upper} {* Will raise a compiler exception *}
+```
+
+Brainy does not know what the side effects of `|upper` are. It could, for instance, allow an attacker to format the input maliciously. Thus, Brainy requires this to be escaped again or to be marked with `unsafe_noescape`. The preferred approach is to only escape content that is formatted in its final form:
+
+```smarty
+{$userValue|upper|escape}
+```
+
 In addition to `Smarty::$enforce_expression_modifiers`, `Smarty::$enforce_modifiers_on_static_expressions` is provided to help add additional security if needed. By default, Brainy is smart allow static expressions to render unaltered. For example:
 
 ```smarty
