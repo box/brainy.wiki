@@ -76,6 +76,39 @@ $brainy->assign('content', $renderedMarkup);
 When used in conjunction with [expression modifier enforcement](https://github.com/box/brainy/wiki/Expression-Modifier-Enforcement), this can help ensure that no unsanitized data is ever sent to a user. At Box, users of the `unsafe_noescape` modifier are required to leave a comment in the form `{* @NOESCAPE: ... *}` describing why `unsafe_noescape` is being used. This helps to ensure developers do not inadvertently misunderstand the use of `unsafe_noescape` on that line in the future.
 
 
+## Configuring Brainy
+
+Brainy's default configuration requires all user-defined content to be escaped by default, or to use `|unsafe_noescape`. This is configurable with `Smarty::$enforce_expression_modifiers`. This value is an array of strings, where each string is the name of a any function or modifier/modifier compiler plugin that can be used to sanitize data. The default value is `array('escape', 'unsafe_noescape')`. When a user-supplied value is used without one of the listed sanitization functions, a `BrainyModifierEnforcementException` compiler exception will be raised.
+
+To add support for other modifiers, you might specify something like this:
+
+```php
+Smarty::$enforce_expression_modifiers = [
+  'htmlspecialchars',
+  'myCustomSanitizer',
+  'my_custom_unsafe_noescape',
+];
+```
+
+A Brainy installation with the above configuration would allow code that looks like this:
+
+```smarty
+Some sanitary data: {$unsanitaryData|htmlspecialchars}<br>
+Some more sanitary data: {$weirdUnsanitaryData|myCustomSanitizer}
+```
+
+In addition to `Smarty::$enforce_expression_modifiers`, `Smarty::$enforce_modifiers_on_static_expressions` is provided to help add additional security if needed. By default, Brainy is smart allow static expressions to render unaltered. For example:
+
+```smarty
+{'This is a <b>static</b> expression'}
+{3+4}
+```
+
+The above template will happily compile and run without requiring `|escape` or `|unsafe_noescape`, because no values are requested from user-supplied variables.
+
+For developers that require extra security, you can set `Smarty::$enforce_modifiers_on_static_expressions` to `true`. This will require *every* expression to have one of the modifiers defined in `Smarty::$enforce_expression_modifiers`. This can be useful in applications that perform extensive magic or in systems handling exceptionally sensitive data.
+
+
 ## Avoiding Sanitization Issues
 
 It's a common practice in a Smarty template to capture output using the `{capture}` plugin (essentially a wrapper around `ob_start()` and `ob_get_clean()`). This can be dangerous because the escaped output is stored back into the same scope that inherently contains unescaped output. For example:
