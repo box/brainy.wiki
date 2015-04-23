@@ -2,6 +2,10 @@
 
 There are a number of breaking changes in Brainy 2.0 that you should be aware of:
 
+### Defaults
+
+- `|escape` is now required by default on all non-static values. If a value is already sanitized, you can use the new modifier `|unsafe_noescape`.
+
 
 ### Registered Objects
 
@@ -61,11 +65,36 @@ Removed classes:
 - The `display` argument to `fetch()` is a no-op. Use `display()` instead.
 - The `$smarty` variable cannot be overwritten externally.
 
-## Non-Breaking Changes
+## New Features and Non-Breaking Changes
 
 - `{capture}` functions are compiled directly, leading to much more highly-optimized compiled templated.
 - The `no_output_filter` parameter is removed from `fetch()`, but due to a bug in Smarty 3 this parameter was never used.
 
+### `{load}` and `{store}`
+
+These two functions are used to help reduce the risk associated with `{capture assign="foo"}`. When using capture, sanitized data is stored in the same scope as unsanitized data. If this is inside a logic branch, it may store a sanitized value to the same variable that holds unsanitized values. This is dangerous and can lead to XSS vulnerabilities.
+
+`{load}` and `{store}` eliminate this risk by placing captured data into an alternative scope that's designated exclusively for sanitized data.
+
+```smarty
+{* Previously... *}
+{capture assign="my_var"}
+  This data is {'sanitized & safe'|escape}.
+{/capture}
+...
+{*
+If there's a possibility that $my_var contains unsanitized data,
+this code will result in a security vulnerability.
+*}
+{$my_var|unsafe_noescape} {* DANGEROUS! *}
+
+{* Now... *}
+{store to="my_var"}
+  This data is {'sanitized & safe'|escape}.
+{/store}
+...
+{load from="my_var"} {* If enforce_expression_modifier is used, this is safe! *}
+```
 
 ### Strict Mode
 
