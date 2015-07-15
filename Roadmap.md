@@ -6,9 +6,6 @@ The following is a list of upcoming releases and the goals associated with each 
 
 See the [Brainy 2.0 Changelog](Brainy-2.0-Changelog)
 
-### 2.0.1
-
-- All formatting issues resolved; linting rules expanded
 - Compiled `{capture}` (performance)
 
 ### 2.1.0
@@ -19,6 +16,7 @@ See the [Brainy 2.1 Changelog](Brainy-2.1-Changelog)
 
 ### 2.1.1
 
+- All formatting issues resolved; linting rules expanded
 - Performance optimizations
 
 ### 2.2.0
