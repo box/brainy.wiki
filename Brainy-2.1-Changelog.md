@@ -16,6 +16,9 @@ The following constants are removed:
 - `SMARTY_RESOURCE_CHAR_SET`: Use `Smarty::$_CHARSET` instead.
 - `SMARTY_RESOURCE_DATE_FORMAT`: Use `Smarty::$_DATE_FORMAT` instead.
 
+
+## Planned Changes
+
 ### Template Inlining
 
 The `inline` attribute on the `{include}` function and the `Smarty::merge_compiled_templates` value will no longer have any effect if the template in question is dynamically included.
@@ -26,3 +29,5 @@ The `inline` attribute on the `{include}` function and the `Smarty::merge_compil
 ```
 
 `Smarty::$inheritance_merge_compiled_includes` will be a no-op going forward.
+
+These changes are being made to help eliminate `eval()` calls in the Brainy codebase, which cannot be done without eliminating this dynamic functionality.
