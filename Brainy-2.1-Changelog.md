@@ -6,6 +6,7 @@ There are a number of breaking changes in Brainy 2.1 that you should be aware of
 - The `{mailto}` plugin, which has been deprecated since Brainy 1.0, has been removed.
 - Brainy will no longer define a `DS` constant and will not use an existing `DS` constant if one is defined.
 - `$smarty->registerClass()` and `$smarty->registered_classes` have been removed after being a no-op.
+- `Smarty::COMPILECHECK_CACHEMISS` (and its usages) have been removed after being a no-op.
 
 ### Removed Constants
 
