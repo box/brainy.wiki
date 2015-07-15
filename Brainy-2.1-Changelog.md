@@ -17,6 +17,18 @@ The following constants are removed:
 - `SMARTY_RESOURCE_DATE_FORMAT`: Use `Smarty::$_DATE_FORMAT` instead.
 
 
+## Statements Cannot Be Used As Expressions
+
+Statements may no longer be used where expressions are expected.
+
+```smarty
+{if $x=true}{/if} {* Banned! *}
+{$x=true}{if $x}{/if} {* Do this instead *}
+
+{$x=5}{while $x=$x-1}{/while} {* Banned! *}
+{$x=4}{while $x}{$x=$x-1}{/while} {* Do this instead *}
+```
+
 ## Planned Changes
 
 ### Template Inlining
@@ -24,8 +36,8 @@ The following constants are removed:
 The `inline` attribute on the `{include}` function and the `Smarty::merge_compiled_templates` value will no longer have any effect if the template in question is dynamically included.
 
 ```smarty
-{include file="foo/bar.tpl" inline} {# Might work #}
-{include file="foo/".$foo.".tpl" inline} {# Will definitely not be inlined #}
+{include file="foo/bar.tpl" inline} {* Might work *}
+{include file="foo/".$foo.".tpl" inline} {* Will definitely not be inlined *}
 ```
 
 `Smarty::$inheritance_merge_compiled_includes` will be a no-op going forward.
