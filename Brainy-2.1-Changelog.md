@@ -1,0 +1,24 @@
+## Breaking Changes
+
+There are a number of breaking changes in Brainy 2.1 that you should be aware of:
+
+- The default charset is hard-coded to `'UTF-8'`. ISO-8859-1 will no longer be supported.
+
+
+### Removed Constants
+
+The following constants are removed:
+
+- `SMARTY_RESOURCE_CHAR_SET`: Use `Smarty::$_CHARSET` instead.
+- `SMARTY_RESOURCE_DATE_FORMAT`: Use `Smarty::$_DATE_FORMAT` instead.
+
+### Template Inlining
+
+The `inline` attribute on the `{include}` function and the `Smarty::merge_compiled_templates` value will no longer have any effect if the template in question is dynamically included.
+
+```smarty
+{include file="foo/bar.tpl" inline} {# Might work #}
+{include file="foo/".$foo.".tpl" inline} {# Will definitely not be inlined #}
+```
+
+`Smarty::$inheritance_merge_compiled_includes` will be a no-op going forward.
