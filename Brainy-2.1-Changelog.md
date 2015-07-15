@@ -31,3 +31,7 @@ The `inline` attribute on the `{include}` function and the `Smarty::merge_compil
 `Smarty::$inheritance_merge_compiled_includes` will be a no-op going forward.
 
 These changes are being made to help eliminate `eval()` calls in the Brainy codebase, which cannot be done without eliminating this dynamic functionality.
+
+### Error Muting
+
+Error muting and all supporting methods will be removed.
