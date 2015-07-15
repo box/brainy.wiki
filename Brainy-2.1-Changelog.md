@@ -47,3 +47,12 @@ These changes are being made to help eliminate `eval()` calls in the Brainy code
 ### Error Muting
 
 Error muting and all supporting methods will be removed.
+
+### Multiple statements
+
+Multiple statements will become illegal in strict mode.
+
+```smarty
+{$x=1,$y=2} {* Banned in strict mode *}
+{$x=1}{$y=2} {* Do this instead *}
+```
