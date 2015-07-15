@@ -13,6 +13,8 @@ See the [Brainy 2.0 Changelog](Brainy-2.0-Changelog)
 
 ### 2.1.0
 
+See the [Brainy 2.1 Changelog](Brainy-2.1-Changelog)
+
 - `eval()` down to two usages
 
 ### 2.1.1
