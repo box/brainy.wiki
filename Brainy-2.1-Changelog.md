@@ -17,7 +17,7 @@ The following constants are removed:
 - `SMARTY_RESOURCE_DATE_FORMAT`: Use `Smarty::$_DATE_FORMAT` instead.
 
 
-## Statements Cannot Be Used As Expressions
+### Statements Cannot Be Used As Expressions
 
 Statements may no longer be used where expressions are expected.
 
