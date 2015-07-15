@@ -8,6 +8,7 @@ There are a number of breaking changes in Brainy 2.1 that you should be aware of
 - `$smarty->registerClass()` and `$smarty->registered_classes` have been removed after being a no-op.
 - `Smarty::COMPILECHECK_CACHEMISS` (and its usages) have been removed after being a no-op.
 - All stream support has been removed. This functionality has only ever been half-supported and has been quite bad.
+- `assignByRef()` (and `SmartyBC`'s `assign_by_ref`) have been removed after being deprecated.
 
 ### Removed Constants
 
