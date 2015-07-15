@@ -17,6 +17,7 @@ The following constants are removed:
 
 - `SMARTY_RESOURCE_CHAR_SET`: Use `Smarty::$_CHARSET` instead.
 - `SMARTY_RESOURCE_DATE_FORMAT`: Use `Smarty::$_DATE_FORMAT` instead.
+- `Smarty::CLEAR_EXPIRED`: This was no longer used.
 
 
 ### Statements Cannot Be Used As Expressions
