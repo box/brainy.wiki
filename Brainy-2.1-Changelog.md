@@ -29,7 +29,20 @@ Statements may no longer be used where expressions are expected.
 {$x=4}{while $x}{$x=$x-1}{/while} {* Do this instead *}
 ```
 
+
+### Error Muting
+
+Error muting and all supporting methods will be removed:
+
+- `Smarty::$_previous_error_handler`
+- `Smarty::$_muted_directories`
+- `Smarty::mutingErrorHandler()`
+- `Smarty::muteExpectedErrors()`
+- `Smarty::unmuteExpectedErrors()`
+
+
 ## Planned Changes
+
 
 ### Template Inlining
 
@@ -44,9 +57,6 @@ The `inline` attribute on the `{include}` function and the `Smarty::merge_compil
 
 These changes are being made to help eliminate `eval()` calls in the Brainy codebase, which cannot be done without eliminating this dynamic functionality.
 
-### Error Muting
-
-Error muting and all supporting methods will be removed.
 
 ### Multiple statements
 
