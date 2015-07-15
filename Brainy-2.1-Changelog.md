@@ -10,6 +10,7 @@ There are a number of breaking changes in Brainy 2.1 that you should be aware of
 - All stream support has been removed. This functionality has only ever been half-supported and has been quite bad.
 - `assignByRef()` (and `SmartyBC`'s `assign_by_ref`) have been removed after being deprecated.
 - `appendByRef()` (and `SmartyBC`'s `append_by_ref`) have been removed after being deprecated.
+- `$smarty->use_include_path` has been removed after being deprecated.
 
 ### Removed Constants
 
