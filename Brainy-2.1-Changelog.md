@@ -2,7 +2,7 @@
 
 There are a number of breaking changes in Brainy 2.1 that you should be aware of:
 
-- The default charset is hard-coded to `'UTF-8'`. ISO-8859-1 will no longer be supported.
+- The default charset is hard-coded to `'UTF-8'`. ISO-8859-1 will no longer be supported. This applies to all function parameters where a charset is accepted.
 
 
 ### Removed Constants
