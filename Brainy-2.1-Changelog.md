@@ -12,6 +12,7 @@ There are a number of breaking changes in Brainy 2.1 that you should be aware of
 - `appendByRef()` (and `SmartyBC`'s `append_by_ref`) have been removed after being deprecated.
 - `$smarty->use_include_path` has been removed after being deprecated.
 - Ambiguous resource support has been removed.
+- `$smarty->disableSecurity()` has been removed.
 
 ### Removed Constants
 
