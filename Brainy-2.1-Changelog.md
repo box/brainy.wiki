@@ -16,7 +16,7 @@ There are a number of breaking changes in Brainy 2.1 that you should be aware of
 - Various `createData()` methods have been removed.
 - The `Smarty_Data` class has been removed.
 - `{strip}` now removes whitespace more aggressively around HTML entities.
-- `{html_image}` will now throw an exception instead of a warning if a `file` argument is not provided.
+- `{html_image}` will now throw an exception instead of a notice if a `file` argument is not provided.
 
 ### Removed Constants
 
