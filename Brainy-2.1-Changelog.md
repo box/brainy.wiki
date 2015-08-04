@@ -60,6 +60,6 @@ The `inline` attribute on the `{include}` function and the `Smarty::merge_compil
 {include file="foo/{$foo}.tpl" inline} {* Will definitely not be inlined *}
 ```
 
-`Smarty::$inheritance_merge_compiled_includes` will be a no-op going forward.
+`$smarty->merge_compiled_includes` and `$smarty->inheritance_merge_compiled_includes` will both also have these rules without the `inline` argument.
 
 These changes are being made to help eliminate `eval()` calls in the Brainy codebase, which cannot be done without eliminating this dynamic functionality.
