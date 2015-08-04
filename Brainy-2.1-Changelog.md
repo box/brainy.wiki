@@ -15,6 +15,7 @@ There are a number of breaking changes in Brainy 2.1 that you should be aware of
 - `$smarty->disableSecurity()` has been removed.
 - Various `createData()` methods have been removed.
 - The `Smarty_Data` class has been removed.
+- `{strip}` now removes whitespace more aggressively around HTML entities.
 
 ### Removed Constants
 
@@ -64,13 +65,3 @@ The `inline` attribute on the `{include}` function and the `Smarty::merge_compil
 `Smarty::$inheritance_merge_compiled_includes` will be a no-op going forward.
 
 These changes are being made to help eliminate `eval()` calls in the Brainy codebase, which cannot be done without eliminating this dynamic functionality.
-
-
-### Multiple statements
-
-Multiple statements will become illegal in strict mode.
-
-```smarty
-{$x=1,$y=2} {* Banned in strict mode *}
-{$x=1}{$y=2} {* Do this instead *}
-```
