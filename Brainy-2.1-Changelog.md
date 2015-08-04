@@ -49,10 +49,6 @@ Error muting and all supporting methods will be removed:
 - `Smarty::muteExpectedErrors()`
 - `Smarty::unmuteExpectedErrors()`
 
-
-## Planned Changes
-
-
 ### Template Inlining
 
 The `inline` attribute on the `{include}` function and the `Smarty::merge_compiled_templates` value will no longer have any effect if the template in question is dynamically included.
