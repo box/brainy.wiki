@@ -18,6 +18,7 @@ There are a number of breaking changes in Brainy 2.1 that you should be aware of
 - `{strip}` now removes whitespace more aggressively around HTML entities.
 - `{html_image}` will now throw an exception instead of a notice if a `file` argument is not provided.
 
+
 ### Removed Constants
 
 The following constants are removed:
@@ -26,6 +27,11 @@ The following constants are removed:
 - `SMARTY_RESOURCE_DATE_FORMAT`: Use `Smarty::$_DATE_FORMAT` instead.
 - `Smarty::CLEAR_EXPIRED`: This was no longer used.
 
+
+### Smarty_Security Changes
+
+- The `$smarty->security_class` will be removed.
+- The `enableSecurity()` method will now only accept objects that extend from `Smarty_Security`. Strings will not be permitted.
 
 ### Statements Cannot Be Used As Expressions
 
