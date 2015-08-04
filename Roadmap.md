@@ -14,6 +14,10 @@ See the [Brainy 2.1 Changelog](Brainy-2.1-Changelog)
 
 - `eval()` down to two usages
 
+### 2.2.0
+
+- `eval()` down to one usage
+
 ### 3.0.0
 
 - Full namespacing
