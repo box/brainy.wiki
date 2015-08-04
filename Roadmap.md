@@ -14,13 +14,12 @@ See the [Brainy 2.1 Changelog](Brainy-2.1-Changelog)
 
 - `eval()` down to two usages
 
-### 2.1.1
+### 3.0.0
 
 - All formatting issues resolved; linting rules expanded
 - Performance optimizations
 
-### 2.2.0
+### 3.1.0
 
 - At least 80% code coverage
 - 100% code coverage for included plugins
-- Full [augmented types](https://github.com/box/augmented_types) coverage
