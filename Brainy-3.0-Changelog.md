@@ -1,6 +1,7 @@
 ## Breaking Changes
 
 - The `template_dir`, `config_dir`, `compile_dir`, and `plugins_dir` methods have been removed. You should use the appropriate getters and setters instead.
+- The various `getTags` methods were removed after never having been fully supported.
 
 
 ### Namespacing
