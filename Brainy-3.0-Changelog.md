@@ -1,5 +1,8 @@
 ## Breaking Changes
 
+- The `template_dir`, `config_dir`, and `plugins_dir` methods have been removed.
+
+
 ### Namespacing
 
 Brainy has been namespaced under the `\Box\Brainy` namespace. You should prefer this to using `require` or `include`.
