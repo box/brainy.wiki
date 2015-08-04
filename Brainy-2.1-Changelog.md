@@ -60,6 +60,8 @@ The `inline` attribute on the `{include}` function and the `Smarty::merge_compil
 ```smarty
 {include file="foo/bar.tpl" inline} {* Might work *}
 {include file="foo/".$foo.".tpl" inline} {* Will definitely not be inlined *}
+{include file="foo/$foo.tpl" inline} {* Will definitely not be inlined *}
+{include file="foo/{$foo}.tpl" inline} {* Will definitely not be inlined *}
 ```
 
 `Smarty::$inheritance_merge_compiled_includes` will be a no-op going forward.
