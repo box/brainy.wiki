@@ -17,3 +17,4 @@ Template config has grown wild and is largely unused and unmaintained. The syste
 ## Planned Changes
 
 - Removal of autoload filters. Filters must be explicitly loaded.
+- Ban the use of superglobals in templates (`allow_super_globals`)
