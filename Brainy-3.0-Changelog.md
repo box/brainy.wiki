@@ -49,4 +49,5 @@ Template config has grown wild and is largely unused and unmaintained. The syste
 ## Planned Changes
 
 - Removal of autoload filters. Filters must be explicitly loaded.
-- Ban the use of superglobals in templates (`allow_super_globals`)
+- Ban the use of superglobals in templates (`allow_super_globals`).
+- The `eval` resource type will not support `base64` or `urlencode` encodings. These encodings encourage bad practices.
