@@ -2,6 +2,7 @@
 
 - The `template_dir`, `config_dir`, `compile_dir`, and `plugins_dir` methods have been removed. You should use the appropriate getters and setters instead.
 - The various `getTags` methods were removed after never having been fully supported.
+- The `eval` resource type will not support `base64` or `urlencode` encodings. These encodings encourage bad practices.
 
 
 ### Namespacing
@@ -50,4 +51,3 @@ Template config has grown wild and is largely unused and unmaintained. The syste
 
 - Removal of autoload filters. Filters must be explicitly loaded.
 - Ban the use of superglobals in templates (`allow_super_globals`).
-- The `eval` resource type will not support `base64` or `urlencode` encodings. These encodings encourage bad practices.
