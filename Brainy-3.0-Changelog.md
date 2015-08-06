@@ -8,6 +8,15 @@
 
 Brainy has been namespaced under the `\Box\Brainy` namespace. You should prefer this to using `require` or `include`.
 
+#### Renamed Classes
+
+<dl>
+
+<dt>Smarty_Internal_Utility</dt>
+<dd>\Box\Brainy\Compiler\BatchUtil</dd>
+
+</dl>
+
 
 ### Removal of the config system
 
