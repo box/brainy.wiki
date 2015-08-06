@@ -21,6 +21,26 @@ Brainy has been namespaced under the `\Box\Brainy` namespace. You should prefer 
 </dl>
 
 
+### Plugin Loading
+
+#### Resource Plugins
+
+Resource plugins will no longer be loaded using manipulation of the resource name and will instead require the use of a fully qualified name. E.g.:
+
+```php
+<?php
+
+$smarty->addPluginsDir('/foo/bar');
+$smarty->display('myresourceplugin:{"foo"}'); // Will no longer work!
+
+
+$this->smarty->registerResource(
+    'myresourceplugin',
+    new \My\App\BrainyPlugins\MyResourcePlugin()
+);
+$smarty->display('myresourceplugin:{"foo"}'); // Will work!
+
+```
 ### Removal of the config system
 
 Template config has grown wild and is largely unused and unmaintained. The system has been removed.
