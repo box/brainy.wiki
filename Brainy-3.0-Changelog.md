@@ -15,6 +15,9 @@ Brainy has been namespaced under the `\Box\Brainy` namespace. You should prefer 
 <dt>Smarty_Internal_Utility</dt>
 <dd>\Box\Brainy\Compiler\BatchUtil</dd>
 
+<dt>Smarty_Internal_Data</dt>
+<dd>\Box\Brainy\Templates\TemplateData</dd>
+
 </dl>
 
 
