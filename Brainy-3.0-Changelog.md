@@ -5,6 +5,7 @@
 - The `eval` resource type will not support `base64` or `urlencode` encodings. These encodings encourage bad practices.
 - `{assign}` attributes may no longer be passed to assignment shorthand 
 - Using `nofilter` when outputting content will now still apply default modifiers and obey `escape_html`
+- Default template and plugin handlers are removed. Both must be explicitly referenced.
 
 
 ### Namespacing
@@ -26,6 +27,15 @@ Brainy has been namespaced under the `\Box\Brainy` namespace. You should prefer 
 
 ### Plugin Loading
 
+#### Modifier Plugins
+
+Object plugin syntax is removed:
+
+```php
+$smarty->registerPlugin('modifier', 'foo', [new MyObject, 'methodName']);
+```
+
+
 #### Resource Plugins
 
 Resource plugins will no longer be loaded using manipulation of the resource name and will instead require the use of a fully qualified name. E.g.:
@@ -44,6 +54,7 @@ $this->smarty->registerResource(
 $smarty->display('myresourceplugin:{"foo"}'); // Will work!
 
 ```
+
 ### Removal of the config system
 
 Template config has grown wild and is largely unused and unmaintained. The system has been removed.
