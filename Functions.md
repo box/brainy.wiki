@@ -100,7 +100,6 @@ Captures the output of its contents and stores the output in a variable.
 |---|---|---|---|---|
 | name | string | no | `'default'` | Name of the captured block |
 | assign | string | no | - | Name of the variable to assign captured output to |
-| append | string | no | - | Name of an array variable to append captured output to |
 
 
 ```smarty
@@ -116,61 +115,7 @@ This is the second block.
 
 {$output} = This is the second block.
 
-{capture append="arrayVar"}first{/capture}
-{capture append="arrayVar"}second{/capture}
-{capture append="arrayVar"}third{/capture}
-{foreach $arrayvar as $text}{$text} {/foreach} = first second third
-
 ```
-
-
-### config_load
-
-Loads configuration (accessible via `$smarty.config`, or `#varName#`) from a configuration file into the template.
-
-| Name | Param Accepted | Required | Default | Purpose |
-|---|---|---|---|---|
-| file | string | yes | - | Path to the config file |
-| section | string | no | - | Name of the section of the file to load |
-| scope | string | no | `'local'` | Scope to load the variables into. Normal [scoping rules](Scoping) are observed. |
-
-Example config file, stored in `config/styles.conf`:
-```
-# Default Styles
-
-fontFamily = "sans-serif"
-color = "#222"
-
-[terribleClient]
-fontFamily = "Comic Sans"
-color = "#b00"
-```
-
-```smarty
-{config_load file="styles.conf"}
-
-<style>
-body {
-    font-family: {$smarty.config.fontFamily}; /* sans-serif */
-    color: {$smarty.config.color}; /* #222 */
-}
-</style>
-```
-
-The following template demonstrates how you would use sections:
-
-```smarty
-Terrible Client's Template
-{config_load file="styles.conf" section="terribleClient"}
-
-<style>
-body {
-    font-family: {$smarty.config.fontFamily}; /* Comic Sans */
-    color: {$smarty.config.color}; /* #b00 */
-}
-</style>
-```
-
 
 #### continue
 
