@@ -27,6 +27,17 @@ Brainy has been namespaced under the `\Box\Brainy` namespace. You should prefer 
 
 ### Plugin Loading
 
+#### Filter Plugins
+
+Object plugin syntax is removed:
+
+```php
+// Neither of these will work:
+$smarty->registerPlugin('filter', 'foo', [new MyObject, 'methodName']);
+$smarty->registerPlugin('filter', 'foo', ['MyObject', 'staticMethodName']);
+```
+
+
 #### Modifier Plugins
 
 Object plugin syntax is removed:
