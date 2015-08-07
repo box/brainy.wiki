@@ -1,17 +1,3 @@
-### append
-
-Creating or appends arrays during the executing of the template.
-
-| Name | Param Accepted | Required | Default | Purpose |
-|---|---|---|---|---|
-| var | string | yes | - | Name of the variable to assign to |
-| value | string | yes | - | The value to assign |
-| index | string | no | `'last'` | The location to place the new element. `'first'` and `'last'` are acceptable |
-| scope | string | no | `'local'` | The scope that the variable should be placed in. `'local'`, `'parent'`, `'root'`, and `'global'` are acceptable. |
-
-This feature [is deprecated](Deprecated-Features#append-Function).
-
-
 ### assign
 
 Assigns a value to a template variable.
