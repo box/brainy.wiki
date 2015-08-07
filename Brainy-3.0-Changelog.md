@@ -3,6 +3,8 @@
 - The `template_dir`, `config_dir`, `compile_dir`, and `plugins_dir` methods have been removed. You should use the appropriate getters and setters instead.
 - The various `getTags` methods were removed after never having been fully supported.
 - The `eval` resource type will not support `base64` or `urlencode` encodings. These encodings encourage bad practices.
+- `{assign}` attributes may no longer be passed to assignment shorthand 
+- Using `nofilter` when outputting content will now still apply default modifiers and obey `escape_html`
 
 
 ### Namespacing
