@@ -10,6 +10,7 @@
 - Smarty tags will no longer be allowed inside double quoted strings. `{"happened {counter} times"}`
 - `instanceof` is no longer allowed from templates. `$foo instanceof Bar`
 - Dynamically calling methods is no longer allowed. `{$foo->$bar()}`
+- Using `{foreach}` on a non-array is now undefined.
 
 
 ### Namespacing
