@@ -6,6 +6,7 @@
 - `{assign}` attributes may no longer be passed to assignment shorthand 
 - Using `nofilter` when outputting content will now still apply default modifiers and obey `escape_html`
 - Default template and plugin handlers are removed. Both must be explicitly referenced.
+- Appending to arrays with `[]` is no longer allowed in templates.
 
 
 ### Namespacing
@@ -75,5 +76,4 @@ Template config has grown wild and is largely unused and unmaintained. The syste
 
 ## Planned Changes
 
-- Removal of autoload filters. Filters must be explicitly loaded.
 - Ban the use of superglobals in templates (`allow_super_globals`).
