@@ -8,6 +8,7 @@
 - Default template and plugin handlers are removed. Both must be explicitly referenced.
 - Appending to arrays with `[]` is no longer allowed in templates.
 - Smarty tags will no longer be allowed inside double quoted strings.
+- `instanceof` is no longer allowed from templates.
 
 
 ### Namespacing
