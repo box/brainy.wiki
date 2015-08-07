@@ -32,7 +32,9 @@ Brainy has been namespaced under the `\Box\Brainy` namespace. You should prefer 
 Object plugin syntax is removed:
 
 ```php
+// Neither of these will work:
 $smarty->registerPlugin('modifier', 'foo', [new MyObject, 'methodName']);
+$smarty->registerPlugin('modifier', 'foo', ['MyObject', 'staticMethodName']);
 ```
 
 
