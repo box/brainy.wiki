@@ -11,6 +11,7 @@
 - `instanceof` is no longer allowed from templates. `$foo instanceof Bar`
 - Dynamically calling methods is no longer allowed. `{$foo->$bar()}`
 - Using `{foreach}` on a non-array is now undefined.
+- `$smarty.foreach.foo.key` is no longer allowed. Use the `foreach` key syntax instead.
 
 
 ### Namespacing
