@@ -13,6 +13,7 @@
 - `$smarty.foreach.foo.key` is no longer allowed. Use the `foreach` key syntax instead.
 - Resources must extend from `\Box\Brainy\Resources\Resource` in order to be registered.
 - The `{section}` tag is finally removed. Use `{foreach}` instead.
+- `default_resource_type` is removed. Its value is hard-coded as `"file"`.
 
 
 ### Filters are removed
