@@ -3,8 +3,7 @@
 - The `template_dir`, `config_dir`, `compile_dir`, and `plugins_dir` methods have been removed. You should use the appropriate getters and setters instead.
 - The various `getTags` methods were removed after never having been fully supported.
 - The `eval` resource type will not support `base64` or `urlencode` encodings. These encodings encourage bad practices.
-- `{assign}` attributes may no longer be passed to assignment shorthand 
-- Using `nofilter` when outputting content will now still apply default modifiers and obey `escape_html`
+- `{assign}` attributes may no longer be passed to assignment shorthand
 - Default template and plugin handlers are removed. Both must be explicitly referenced.
 - Appending to arrays with `[]` is no longer allowed in templates.
 - Smarty tags will no longer be allowed inside double quoted strings. `{"happened {counter} times"}`
@@ -13,6 +12,7 @@
 - Using `{foreach}` on a non-array is now undefined.
 - `$smarty.foreach.foo.key` is no longer allowed. Use the `foreach` key syntax instead.
 - Resources must extend from `\Box\Brainy\Resources\Resource` in order to be registered.
+- The `{section}` tag is finally removed. Use `{foreach}` instead.
 
 
 ### Filters are removed
