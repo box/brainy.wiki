@@ -13,6 +13,12 @@
 - Using `{foreach}` on a non-array is now undefined.
 - `$smarty.foreach.foo.key` is no longer allowed. Use the `foreach` key syntax instead.
 
+### Removed Plugins
+
+- `|unescape`
+- `|from_charset`
+- `|to_charset`
+
 
 ### Namespacing
 
