@@ -15,9 +15,10 @@
 
 ### Removed Plugins
 
-- `|unescape`
 - `|from_charset`
+- `|spacify`
 - `|to_charset`
+- `|unescape`
 
 
 ### Namespacing
