@@ -12,7 +12,7 @@
 - Dynamically calling methods is no longer allowed. `{$foo->$bar()}`
 - Using `{foreach}` on a non-array is now undefined.
 - `$smarty.foreach.foo.key` is no longer allowed. Use the `foreach` key syntax instead.
-- `{set_filter}` is no longer supported. We were unable to find any code online that uses this feature.
+- `{set_filter}` is removed. We were unable to find any code online that uses this feature.
 
 
 ### Removed Plugins
