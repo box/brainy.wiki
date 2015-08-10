@@ -15,6 +15,11 @@
 - The `{section}` tag is finally removed. Use `{foreach}` instead.
 - `default_resource_type` is removed. Its value is hard-coded as `"file"`.
 - `escape_special_chars` no longer special-cases arrays
+- Some escape types have been removed:
+  - `mail`
+  - `decentity`
+  - `hexentity`
+  - `nonstd`
 
 
 ### Filters are removed
