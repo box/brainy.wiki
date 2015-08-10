@@ -14,6 +14,7 @@
 - Resources must extend from `\Box\Brainy\Resources\Resource` in order to be registered.
 - The `{section}` tag is finally removed. Use `{foreach}` instead.
 - `default_resource_type` is removed. Its value is hard-coded as `"file"`.
+- `escape_special_chars` no longer special-cases arrays
 
 
 ### Filters are removed
