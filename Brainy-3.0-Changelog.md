@@ -12,7 +12,25 @@
 - Dynamically calling methods is no longer allowed. `{$foo->$bar()}`
 - Using `{foreach}` on a non-array is now undefined.
 - `$smarty.foreach.foo.key` is no longer allowed. Use the `foreach` key syntax instead.
-- `{set_filter}` is removed. We were unable to find any code online that uses this feature.
+- Resources must extend from `\Box\Brainy\Resources\Resource` in order to be registered.
+
+
+### Filters are removed
+
+Filters, including the various methods and plugins, are now retired. We found very few usages of this feature through Github code search, and could not find any usages internally at Box through some serious grepping. There is a substantial amount of code in place for handling filters and removing it makes the project substantially lighter.
+
+The following features are removed:
+
+- `{setfilter}`
+- `registerFilter()`
+- `unregisterFilter()`
+- `_get_filter_name()`
+- `loadFilter()`
+- `unloadFilter()`
+- `setAutoloadFilters()`
+- `addAutoloadFilters()`
+- `getAutoloadFilters()`
+- The `nofilter` flag
 
 
 ### Removed Plugins
