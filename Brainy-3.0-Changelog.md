@@ -20,6 +20,7 @@
   - `decentity`
   - `hexentity`
   - `nonstd`
+- Passing attributes in assignment shorthand is no longer supported: `{$x = $y scope='root'}`
 
 
 ### Filters are removed
