@@ -26,6 +26,12 @@
   - `{assign name 'foo'}`
 
 
+### Block simplification
+
+- The `prepend` and `append` flags are removed.
+- If a `{block}` is encountered and the template is not a parent of another template (i.e., no template is `{extends}`-ing it), a syntax error will be raised.
+
+
 ### Filters are removed
 
 Filters, including the various methods and plugins, are now retired. We found very few usages of this feature through Github code search, and could not find any usages internally at Box through some serious grepping. There is a substantial amount of code in place for handling filters and removing it makes the project substantially lighter.
