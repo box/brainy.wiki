@@ -133,6 +133,12 @@ $smarty->display('myresourceplugin:{"foo"}'); // Will work!
 Template config has grown wild and is largely unused and unmaintained. The system has been removed.
 
 
+## Performance Improvements
+
+- `{rdelim}` and `{ldelim}` now generate static values
+- `$smarty` lookups are better-optimized for their use cases
+
+
 ## Planned Changes
 
 - Ban the use of superglobals in templates (`allow_super_globals`).
