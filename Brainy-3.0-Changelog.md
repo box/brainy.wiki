@@ -26,11 +26,20 @@
   - `{assign name 'foo'}`
 
 
-### Block simplification
+### Smarty Variable
 
-- `{block}` shorthand is removed: `{block 'name'}`
-- The `hide`, `prepend`, and `append` flags are removed.
-- If a `{block}` is encountered and the template is not a parent of another template (i.e., no template is `{extends}`-ing it), a syntax error will be raised.
+The following members are removed:
+
+- `cookies`
+- `get`
+- `post`
+- `env`
+- `server`
+- `session`
+- `request`
+- `current_dir`
+- `const`
+- `template_object`
 
 
 ### Filters are removed
@@ -127,3 +136,9 @@ Template config has grown wild and is largely unused and unmaintained. The syste
 ## Planned Changes
 
 - Ban the use of superglobals in templates (`allow_super_globals`).
+
+### Block simplification
+
+- `{block}` shorthand is removed: `{block 'name'}`
+- The `hide`, `prepend`, and `append` flags are removed.
+- If a `{block}` is encountered and the template is not a parent of another template (i.e., no template is `{extends}`-ing it), a syntax error will be raised.
