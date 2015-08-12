@@ -28,6 +28,7 @@
 
 ### Block simplification
 
+- `{block}` shorthand is removed: `{block 'name'}`
 - The `hide`, `prepend`, and `append` flags are removed.
 - If a `{block}` is encountered and the template is not a parent of another template (i.e., no template is `{extends}`-ing it), a syntax error will be raised.
 
