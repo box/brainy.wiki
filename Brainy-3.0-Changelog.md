@@ -21,7 +21,9 @@
   - `hexentity`
   - `nonstd`
 - Passing attributes in assignment shorthand is no longer supported: `{$x = $y scope='root'}`
-- Attribute-less assignment shorthand is removed: `{assign name value='foo'}`
+- Attribute-less assignment shorthand is removed. Use the shorter shorthand instead (`{$name='foo'}`).
+  - `{assign name value='foo'}`
+  - `{assign name 'foo'}`
 
 
 ### Filters are removed
