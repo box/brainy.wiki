@@ -24,6 +24,7 @@
 - Attribute-less assignment shorthand is removed. Use the shorter shorthand instead (`{$name='foo'}`).
   - `{assign name value='foo'}`
   - `{assign name 'foo'}`
+- `Brainy->plugin_search_order` is removed. It is hard-coded as `array('function', 'block', 'compiler')`
 
 
 ### Smarty Variable
