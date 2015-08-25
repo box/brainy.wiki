@@ -21,12 +21,19 @@ See the [Brainy 2.1 Changelog](Brainy-2.1-Changelog)
 ### 3.0.0
 
 - Full namespacing
-- All formatting issues resolved; linting rules expanded
+- Most formatting issues resolved; linting rules expanded
 - Performance optimizations
+  - Better runtime performance
+  - Faster initial compilation times
+  - Less I/O during recompilation
+  - Less memory used during template rendering
+- Testing improvements, vastly improved code coverage
 
 Planned breaking changes:
 
 - Removal of template config system
+- Removal of filters
+- Removal of default handlers
 
 ### 3.1.0
 
