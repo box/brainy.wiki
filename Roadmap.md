@@ -20,6 +20,8 @@ See the [Brainy 2.1 Changelog](Brainy-2.1-Changelog)
 
 ### 3.0.0
 
+See the [Brainy 3.0 Changelog](Brainy-3.0-Changelog)
+
 - Full namespacing
 - Most formatting issues resolved; linting rules expanded
 - Performance optimizations
@@ -39,3 +41,7 @@ Planned breaking changes:
 
 - At least 80% code coverage
 - 100% code coverage for included plugins
+
+Planned breaking changes:
+
+- Removal of deprecated plugins from core codebase
