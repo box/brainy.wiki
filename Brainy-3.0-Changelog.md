@@ -63,6 +63,7 @@ The following features are removed:
 
 ### Removed Plugins
 
+- `{textformat}`
 - `|from_charset`
 - `|spacify`
 - `|to_charset`
