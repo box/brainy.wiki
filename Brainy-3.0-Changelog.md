@@ -43,7 +43,9 @@ The following members are removed:
 - `template_object`
 
 
-### Filters are removed
+### Some plugin types were removed
+
+#### Filters
 
 Filters, including the various methods and plugins, are now retired. We found very few usages of this feature through Github code search, and could not find any usages internally at Box through some serious grepping. There is a substantial amount of code in place for handling filters and removing it makes the project substantially lighter.
 
@@ -61,7 +63,14 @@ The following features are removed:
 - The `nofilter` flag
 
 
-### Removed Plugins
+#### Block plugins
+
+Block plugins (`Brainy::PLUGIN_BLOCK`) are removed. You should always use compiler plugins instead (`Brainy::PLUGIN_COMPILER`).
+
+This also removes the `{textformat}` block plugin, which was deprecated in Brainy 2
+
+
+#### Removed plugins
 
 - `{textformat}`
 - `|from_charset`
