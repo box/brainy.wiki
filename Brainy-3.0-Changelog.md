@@ -24,7 +24,8 @@
 - Attribute-less assignment shorthand is removed. Use the shorter shorthand instead (`{$name='foo'}`).
   - `{assign name value='foo'}`
   - `{assign name 'foo'}`
-- `Brainy->plugin_search_order` is removed.
+- `Brainy->plugin_search_order` is removed. `Brainy::PLUGIN_FUNCTION` will always be loaded before `Brainy::PLUGIN_COMPILER`.
+- Support for using functions and blocks inside double quoted strings is removed. `{$foo["bar_{counter}"]}`
 
 
 ### Smarty Variable
