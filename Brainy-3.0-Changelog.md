@@ -28,6 +28,37 @@
 - Support for using functions and blocks inside double quoted strings is removed. `{$foo["bar_{counter}"]}`
 
 
+### Scope Behavior
+
+Previously, the `Smarty` object was itself a sort of template. This is no longer the case, though a `Brainy` instance does implement template data methods (`assign()`, `getTemplateVar()`, etc.). There are some changes that should not impact most applications, but may cause issues in certain configurations.
+
+In the old system, the root scope of a template was a common root scope shared by all templates created using a `Smarty` instance. This was the same scope that calling `assign()` on a `Smarty` instance would assign to. Now, templates create a copy of the `Brainy` instance's scope at the time the template is created.
+
+```php
+<?php
+
+// Old setup:
+$foo = new Smarty();
+$foo->assign('a', 'b');
+$tpl = $foo->createTemplate('eval:{$a}{$c}');
+$tpl->assign('c', 'd');
+$foo->clearAllAssign();
+$tpl->display(); // d
+
+// New setup:
+$foo = new Brainy();
+$foo->assign('a', 'b');
+$tpl = $foo->createTemplate('eval:{$a}{$c}');
+$tpl->assign('c', 'd');
+$foo->clearAllAssign();
+$tpl->display(); // bd
+```
+
+Notice in the new system, the value of `$a` is not cleared. This is because a copy of `$foo`'s scope was created when the template was created.
+
+If you do not call `fetch()` or `display()` more than once, and/or you do not use `createTemplate()` directly, this should not affect you in any meaningful way.
+
+
 ### Smarty Variable
 
 The following members are removed:
