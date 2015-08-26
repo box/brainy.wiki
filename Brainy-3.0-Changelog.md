@@ -25,7 +25,6 @@
   - `{assign name value='foo'}`
   - `{assign name 'foo'}`
 - `Brainy->plugin_search_order` is removed. `Brainy::PLUGIN_FUNCTION` will always be loaded before `Brainy::PLUGIN_COMPILER`.
-- Support for using functions and blocks inside double quoted strings is removed. `{$foo["bar_{counter}"]}`
 
 
 ### Scope Behavior
