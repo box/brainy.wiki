@@ -29,6 +29,7 @@
   - `$parent` is removed. It was only used for internal purposes and testing.
   - `$display` is removed. Use the `display()` method instead.
   - `$merge_tpl_vars` is removed. It was only exposed for internal purposes.
+- The `$do_clone` parameter is removed from `createTemplate()`. Create a new instance of Brainy instead.
 
 
 ### Scope Behavior
