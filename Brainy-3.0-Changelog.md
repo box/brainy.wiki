@@ -12,6 +12,7 @@
 - Using `{foreach}` on a non-array is now undefined.
 - `$smarty.foreach.foo.key` is no longer allowed. Use the `foreach` key syntax instead.
 - Resources must extend from `\Box\Brainy\Resources\Resource` in order to be registered.
+- Uncompiled resources are removed
 - The `{section}` tag is finally removed. Use `{foreach}` instead.
 - `default_resource_type` is removed. Its value is hard-coded as `"file"`.
 - `escape_special_chars` no longer special-cases arrays
