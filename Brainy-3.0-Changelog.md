@@ -32,6 +32,7 @@
 - The `createTemplate()` method has a different prototype.
   - The `$do_clone` parameter is removed. Create a new instance of Brainy instead.
   - Data can no longer be optionally passed as a different parameter. This was never a documented or fully-supported feature (i.e., you could not specify `$data` and also all other parameters).
+  - `$parent` can no longer be specified as the second parameter.
 
 
 ### Scope Behavior
