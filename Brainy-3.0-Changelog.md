@@ -35,6 +35,7 @@
   - Data can no longer be optionally passed as a different parameter. This was never a documented or fully-supported feature (i.e., you could not specify `$data` and also all other parameters).
   - `$parent` can no longer be specified as the second parameter.
 - Changes to the left and right delimiter characters will not be reflected in compiled templates. You shouldn't be changing these values dynamically, anyway, that's crazy.
+- Tags are no longer allowed in expressions: `{$x + {counter}}`
 
 
 ### Scope Behavior
