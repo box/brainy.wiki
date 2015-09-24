@@ -25,6 +25,10 @@
   - `{assign name value='foo'}`
   - `{assign name 'foo'}`
 - `Brainy->plugin_search_order` is removed. `Brainy::PLUGIN_FUNCTION` will always be loaded before `Brainy::PLUGIN_COMPILER`.
+- The `fetch()` and `display()` methods have fewer arguments.
+  - `$parent` is removed. It was only used for internal purposes and testing.
+  - `$display` is removed. Use the `display()` method instead.
+  - `$merge_tpl_vars` is removed. It was only exposed for internal purposes.
 
 
 ### Scope Behavior
