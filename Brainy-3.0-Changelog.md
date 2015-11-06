@@ -41,6 +41,7 @@
  - `$foo->{$bar}`
  - `$foo->$bar`
  - `$foo->bar{$baz}`
+- `{else if $expr}` is now a syntax error. Use `{elseif $expr}` instead.
 
 
 ### Scope Behavior
