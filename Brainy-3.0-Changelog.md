@@ -136,6 +136,15 @@ Brainy has been namespaced under the `\Box\Brainy` namespace. You should prefer 
 
 <dl>
 
+<dt>Smarty</dt>
+<dd>\Box\Brainy\Brainy</dd>
+
+<dt>SmartyBC</dt>
+<dd>\Box\Brainy\SmartyBC</dd>
+
+<dt>Smarty_Resource</dt>
+<dd>\Box\Brainy\Resources\Resource</dd>
+
 <dt>Smarty_Internal_Utility</dt>
 <dd>\Box\Brainy\Compiler\BatchUtil</dd>
 
