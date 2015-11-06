@@ -37,6 +37,10 @@
 - Changes to the left and right delimiter characters will not be reflected in compiled templates. You shouldn't be changing these values dynamically, anyway, that's crazy.
 - Tags are no longer allowed in expressions: `{$x + {counter}}`
 - Support for modifiers on closing tags is removed: `{foo}{/foo|bar}`
+- Variable method calls are no longer allowed
+ - `$foo->{$bar}`
+ - `$foo->$bar`
+ - `$foo->bar{$baz}`
 
 
 ### Scope Behavior
