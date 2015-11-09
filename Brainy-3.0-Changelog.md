@@ -42,8 +42,17 @@
  - `$foo->$bar`
  - `$foo->bar{$baz}`
 - `{else if $expr}` is now a syntax error. Use `{elseif $expr}` instead.
+- Composed variable variables are removed: `$foo{$bar}zap`
+ - Note that variable variables are still available: `${$bar}`
 - Variable properties are removed: `$foo@prop`. Use `$smarty.foreach.loopname.prop` instead.
-
+- Some operators were removed:
+ - `is not div by`
+ - `is odd by`
+ - `is even by`
+ - `is not odd by`
+ - `is not even by`
+ - `is not even`
+ - `is not odd`
 
 ### Scope Behavior
 
