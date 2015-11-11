@@ -53,6 +53,7 @@
  - `is not even by`
  - `is not even`
  - `is not odd`
+- The `{capture}` tag supports setting the `name` or `assign` attribute, but not both.
 
 ### Smarty Variable
 
