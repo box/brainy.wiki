@@ -54,6 +54,7 @@
  - `is not even`
  - `is not odd`
 - The `{capture}` tag supports setting the `name` or `assign` attribute, but not both.
+- `{foreach}` no longer has shorthand because it's insane: `{foreach [9,8,7,6,5,4,3,2,1,0] x y foo}`
 
 ### Smarty Variable
 
