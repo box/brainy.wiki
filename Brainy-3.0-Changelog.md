@@ -57,7 +57,10 @@
  - It now supports setting the `name` or `assign` attribute, but not both. Setting both will throw a compiler exception.
  - `$smarty.capture.default` is only populated when `assign` is not set: `{capture}foo{/capture}{$smarty.capture.default}`. Using `$smarty.capture.default` when `assign` is used is a relatively obscure and unused feature and increases the application's memory footprint and decreases performance.
 - `{foreach}` no longer has shorthand because it's insane: `{foreach [9,8,7,6,5,4,3,2,1,0] x y foo}`
-- `Security::$trusted_uris` and `Security::isTrustedURI()` are removed. They were only used by `{html_image}`, which was deprecated and now removed. Templates shouldn't be able to make outbound requests, anyway, that's insane.
+- `Security` class changes
+ - `Security::$trusted_uris` and `Security::isTrustedURI()` are removed. They were only used by `{html_image}`, which was deprecated and now removed. Templates shouldn't be able to make outbound requests, anyway, that's insane.
+ - `allow_super_globals` is removed. Don't do that.
+ - The concept of secure directories is removed.
 
 ### Smarty Variable
 
@@ -194,10 +197,9 @@ Template config has grown wild and is largely unused and unmaintained. The syste
 
 ## Planned Changes
 
-- Ban the use of superglobals in templates (`allow_super_globals`).
+- Templates can no longer be included from directories outside of the provided template directories.
 
 ### Block simplification
 
-- `{block}` shorthand is removed: `{block 'name'}`
-- The `hide`, `prepend`, and `append` flags are removed.
+- The `hide`, `prepend`, and `append` flags are removed from `{block}`.
 - If a `{block}` is encountered and the template is not a parent of another template (i.e., no template is `{extends}`-ing it), a syntax error will be raised.
