@@ -57,6 +57,7 @@
  - It now supports setting the `name` or `assign` attribute, but not both. Setting both will throw a compiler exception.
  - `$smarty.capture.default` is only populated when `assign` is not set: `{capture}foo{/capture}{$smarty.capture.default}`. Using `$smarty.capture.default` when `assign` is used is a relatively obscure and unused feature and increases the application's memory footprint and decreases performance.
 - `{foreach}` no longer has shorthand because it's insane: `{foreach [9,8,7,6,5,4,3,2,1,0] x y foo}`
+- `Security::$trusted_uris` and `Security::isTrustedURI()` are removed. They were only used by `{html_image}`, which was deprecated and now removed. Templates shouldn't be able to make outbound requests, anyway, that's insane.
 
 ### Smarty Variable
 
