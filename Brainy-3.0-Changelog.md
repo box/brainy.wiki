@@ -103,6 +103,7 @@ This also removes the `{textformat}` block plugin, which was deprecated in Brain
 
 #### Removed plugins
 
+- `{html_image}`
 - `{textformat}`
 - `|from_charset`
 - `|spacify`
