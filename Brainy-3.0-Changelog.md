@@ -53,7 +53,9 @@
  - `is not even by`
  - `is not even`
  - `is not odd`
-- The `{capture}` tag supports setting the `name` or `assign` attribute, but not both.
+- Changes to the `{capture}` function
+ - It now supports setting the `name` or `assign` attribute, but not both. Setting both will throw a compiler exception.
+ - `$smarty.capture.default` is only populated when `assign` is not set: `{capture}foo{/capture}{$smarty.capture.default}`. Using `$smarty.capture.default` when `assign` is used is a relatively obscure and unused feature and increases the application's memory footprint and decreases performance.
 - `{foreach}` no longer has shorthand because it's insane: `{foreach [9,8,7,6,5,4,3,2,1,0] x y foo}`
 
 ### Smarty Variable
