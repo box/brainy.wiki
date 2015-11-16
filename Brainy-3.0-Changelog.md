@@ -193,6 +193,12 @@ Template config has grown wild and is largely unused and unmaintained. The syste
 
 - `{rdelim}` and `{ldelim}` now generate static values
 - `$smarty` lookups are better-optimized for their use cases
+- `{capture}` performs half as much operations as in Brainy 2
+- `{for}` and `{foreach}` loops generate much more succinct and performant code
+- `{include}` involves fewer steps to render a sub-template, resulting in performance improvements in many cases
+- Templates that use lots of variables perform fewer allocations overall, leading to better memory usage and faster runtimes
+- Some lookups are compiled statically, improving the performance of variable lookups
+- Assignments within templates (via `{assign var="x" value=$foo}` or `{$x = $foo}`) bypass certain abstractions, resulting in better runtimes
 
 
 ## Planned Changes
