@@ -61,6 +61,7 @@
  - `Security::$trusted_uris` and `Security::isTrustedURI()` are removed. They were only used by `{html_image}`, which was deprecated and now removed. Templates shouldn't be able to make outbound requests, anyway, that's insane.
  - `allow_super_globals` is removed. Don't do that.
  - The concept of secure directories is removed.
+- Tags with modifiers and attributes are not supported: `{foo |x|y:'foo' attr='why would you do this'}`
 
 ### Smarty Variable
 
