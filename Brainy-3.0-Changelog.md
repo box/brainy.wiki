@@ -62,6 +62,7 @@
  - `allow_super_globals` is removed. Don't do that.
  - The concept of secure directories is removed.
 - Tags with modifiers and attributes are not supported: `{foo |x|y:'foo' attr='why would you do this'}`
+- Because of changes to the way values are handled, `Brainy::$enforce_modifiers_on_static_expressions` is now always set to the equivalent of `true`.
 
 ### Smarty Variable
 
