@@ -63,6 +63,7 @@
  - The concept of secure directories is removed.
 - Tags with modifiers and attributes are not supported: `{foo |x|y:'foo' attr='why would you do this'}`
 - Because of changes to the way values are handled, `Brainy::$enforce_modifiers_on_static_expressions` is now always set to the equivalent of `false`.
+- The semantics for `{function}` have completely changed. While the new behavior is almost entirely compatible with existing code, there are changes which may be breaking. See [the article on custom functions in Brainy 3 for more](Custom-Functions-in-Brainy-3).
 
 ### Smarty Variable
 
