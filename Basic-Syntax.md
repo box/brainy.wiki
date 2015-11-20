@@ -47,15 +47,6 @@ Subscripts can contain expressions, as well.
 The person next to the current person is {$people[$current+1].name}
 ```
 
-### Config Variables
-
-Configuration variables can be accessed using the exposed `$smarty.config` variable, or by surrounding the variable with hashes (`#`). The hash syntax is [deprecated in Brainy](Deprecated-Syntax).
-
-```smarty
-The config value "foo" is {$smarty.config.foo}.<br>
-The config value "bar" is {#bar#}.
-```
-
 ## Template Functions
 
 Template functions are written as their own tag. The syntax is equivalent to the following:
@@ -154,4 +145,3 @@ function greet() {
 ```
 
 Because the curly braces in the above code are surrounded on their left and right by spaces and line breaks, they do not get compiled as any sort of template construct.
-
