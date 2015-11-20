@@ -163,15 +163,6 @@ mail [AT] example [DOT] com
 
 `javascript`, `urlpathinfo`, `decentity`, `nonstd`, `hex`, and `hexentity` formats are [deprecated](Deprecated-Features#escape).
 
-### from_charset
-
-Transcodes a string from a given charset to the internal charset. This is the opposite of [`to_charset`](#to_charset).
-
-| Param Accepted | Required | Default | Purpose |
-|---|---|---|---|
-| string | no | `'ISO-8859-1'` | The charset that the input is supposed to decode from. Any charset supported by [`mb_convert_encoding()`](http://us3.php.net/mb_convert_encoding) is acceptable. |
-
-
 ### indent
 
 Indents a string on each line.
@@ -205,20 +196,6 @@ This modifier implements PHP's [`preg_replace()`](http://us1.php.net/preg_replac
 This modifier implements PHP's [`str_replace()`](http://us3.php.net/str_replace). This feature [is deprecated](Deprecated-Features#replace-modifier) and should not be used.
 
 
-### spacify
-
-This modifier inserts a space between every character.
-
-| Param Accepted | Required | Default | Purpose |
-|---|---|---|---|
-| string | no | `' '` | The character to insert between each character. |
-
-```smarty
-{"foobar"|spacify} = f o o b a r
-{"foobar"|spacify:"_"} = f_o_o_b_a_r
-```
-
-
 ### string_format
 
 Applies string formatting to the input based on a string format. This uses formats accepted by PHP's [`sprintf()`](http://us1.php.net/sprintf) function.
@@ -235,7 +212,7 @@ Applies string formatting to the input based on a string format. This uses forma
 
 ### strip
 
-Replaces all repeated spaces, line breaks, and tabs with a single space. This behaves the same as the `{strip}` block.
+Replaces all repeated spaces, line breaks, and tabs with a single space.
 
 | Param Accepted | Required | Default | Purpose |
 |---|---|---|---|
@@ -260,16 +237,6 @@ Strips any markup tags from the input. **You should NOT rely on this function to
 {"<b>Bold!</b><i>Italic!</i>"|strip_tags:false} = Bold!Italic!
 ```
 
-
-### to_charset
-
-Transcodes the input from the internal charset to a given charset. This is the opposite of [`from_charset`](#from_charset).
-
-| Param Accepted | Required | Default | Purpose |
-|---|---|---|---|
-| string | no | `'ISO-8859-1'` | The charset that the input is supposed to encode to. Any charset supported by [`mb_convert_encoding()`](http://us3.php.net/mb_convert_encoding) is acceptable. |
-
-
 ### truncate
 
 Truncates a string to a character length.
@@ -289,21 +256,6 @@ Truncates a string to a character length.
 {"foo bar"|truncate:5:"!"} = foo!
 {"foo bar"|truncate:5:"!":true} = foo b!
 {"foo bar"|truncate:5:"...":true} = fo...ar
-```
-
-
-### unescape
-
-Decodes `entity`, `html`, `htmlall`, and `url` escaped strings.
-
-| Param Accepted | Required | Default | Purpose |
-|---|---|---|---|
-| string | no | `'html'` | The format to unescape from. Available: `html`, `htmlall`, `entity`, `url` |
-| string | no | `'UTF-8'` | The character set to pass to the unescape function. Any charset supported by [`htmlentities()`](http://us2.php.net/htmlentities) is acceptable. |
-
-```smarty
-{"Foo &amp;amp; Bar"|unescape} = Foo &amp; Bar
-{"hello%20world"|unescape:"url"} = hello world
 ```
 
 
