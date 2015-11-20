@@ -14,6 +14,10 @@ The `$smarty` variable is a reserved variable in all templates. It stores inform
 
 `$smarty.capture` contains information associated with the `{capture}` block.
 
+### foreach
+
+`$smarty.foreach` contains information associated with named `{foreach}` blocks.
+
 ### now
 
 `$smarty.now` is a UNIX timestamp representing the current time. Accessing this member will call `time()` every time.
