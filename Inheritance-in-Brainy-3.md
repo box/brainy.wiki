@@ -29,7 +29,7 @@ By default, the contents of each block override the contents of blocks with the 
 The above will output `child`, because the `{block}` in `child.tpl` will override the `{block}` in `parent.tpl`.
 
 
-## `$smarty.block.child`
+## Reverse Inheritance
 
 Inherited functions can include their descendants' content inside themselves using `$smarty.block.child`. To do this, add the `force` attribute to the block.
 
@@ -44,3 +44,16 @@ Inherited functions can include their descendants' content inside themselves usi
 ```
 
 The above will output `parent child parent`.
+
+
+## Terminal vs. Non-terminal Blocks
+
+A `{block}` is terminal when it is in a location that does not extend another template. This includes:
+
+- `{block}`s in templates that do not have an `{extend}`
+- `{block}`s inside other blocks
+
+A terminal block will do one of the following:
+
+- If the `force` attribute is present or no other block has been defined with its name, the block's contents will be printed.
+- The contents of the block from an inheriting template will be output
