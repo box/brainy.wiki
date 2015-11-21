@@ -67,7 +67,8 @@
 - Brainy instance members are no longer available as pass-throughs on template objects: `$brainy->createTemplate('eval:foo')->escape_html !== $brainy->escape_html`. Just use the members on the Brainy object instead.
 - The `extends` resource type is removed, since it served no discernible purpose.
 - Changes to the `{block}` function
- - The `append` and `prepend` options are removed.
+ - The `append` and `prepend` options are removed, as they introduce potential issues with recursion.
+ - The `hide` option is removed, since it only nullifies the content of the `{block}`. There is no clear use case for this option.
  - `$smarty.block.parent` is removed. It's unclear what anyone was thinking when they implemented this. It's also unclear what happens if you use both `$smarty.block.parent` and `$smarty.block.child` in the same set of inherited templates, but the outcome is almost certainly going to be bad.
  - Previously, using `$smarty.block.*` inside a block would trigger the block to override its child. Now, a new argument must be explicitly passed to force the block to override its child: `{block name="foo" force}`
 
