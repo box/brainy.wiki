@@ -69,6 +69,7 @@
 - Changes to the `{block}` function
  - The `append` and `prepend` options are removed.
  - `$smarty.block.parent` is removed. It's unclear what anyone was thinking when they implemented this. It's also unclear what happens if you use both `$smarty.block.parent` and `$smarty.block.child` in the same set of inherited templates, but the outcome is almost certainly going to be bad.
+ - Previously, using `$smarty.block.*` inside a block would trigger the block to override its child. Now, a new argument must be explicitly passed to force the block to override its child: `{block name="foo" force}`
 
 ### Smarty Variable
 
