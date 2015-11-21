@@ -71,6 +71,24 @@
  - `$smarty.block.parent` is removed. It's unclear what anyone was thinking when they implemented this. It's also unclear what happens if you use both `$smarty.block.parent` and `$smarty.block.child` in the same set of inherited templates, but the outcome is almost certainly going to be bad.
  - Previously, using `$smarty.block.*` inside a block would trigger the block to override its child. Now, a new argument must be explicitly passed to force the block to override its child: `{block name="foo" force}`
 
+
+### Assigned Data Changes
+
+Creating a linked scope system is slow in PHP due to the way arrays work. This means that when a variable is assigned in an outer scope, it is copied into all child scopes. Previously, this copy process happened on the fly, leading to the following output:
+
+```php
+$b = new Brainy();
+$b->assign('foo', 'foo');
+$t = $b->createTemplate('eval:{$foo}{$bar}');
+$t->assign('bar', 'bar');
+$b->clearAllAssign(); // Clear the Brainy scope
+$t->display(); // bar
+```
+
+Now, copies happen at the time the objects are initialized. The output above would be `foobar` instead of `bar`.
+
+If `clearAllAssign()` is called on a template object, the template will simply inherit its parent's content.
+
 ### Smarty Variable
 
 The following members are removed:
