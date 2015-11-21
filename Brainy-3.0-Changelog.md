@@ -65,7 +65,10 @@
 - Because of changes to the way values are handled, `Brainy::$enforce_modifiers_on_static_expressions` is now always set to the equivalent of `false`.
 - The semantics for `{function}` have completely changed. While the new behavior is almost entirely compatible with existing code, there are changes which may be breaking. See [the article on custom functions in Brainy 3 for more](Custom-Functions-in-Brainy-3).
 - Brainy instance members are no longer available as pass-throughs on template objects: `$brainy->createTemplate('eval:foo')->escape_html !== $brainy->escape_html`. Just use the members on the Brainy object instead.
-- The `extends` resource type is removed, since it served no discernable purpose.
+- The `extends` resource type is removed, since it served no discernible purpose.
+- Changes to the `{block}` function
+ - The `append` and `prepend` options are removed.
+ - `$smarty.block.parent` is removed. It's unclear what anyone was thinking when they implemented this. It's also unclear what happens if you use both `$smarty.block.parent` and `$smarty.block.child` in the same set of inherited templates, but the outcome is almost certainly going to be bad.
 
 ### Smarty Variable
 
