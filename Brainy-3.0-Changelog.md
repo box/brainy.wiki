@@ -111,7 +111,7 @@ The following features are removed:
 
 Block plugins (`Brainy::PLUGIN_BLOCK`) are removed. You should always use compiler plugins instead (`Brainy::PLUGIN_COMPILER`).
 
-This also removes the `{textformat}` block plugin, which was deprecated in Brainy 2
+This also removes the `{textformat}` block plugin, which was deprecated in Brainy 2.
 
 
 #### Removed plugins
