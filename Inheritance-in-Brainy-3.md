@@ -6,6 +6,8 @@ A template may inherit from another template if the first instruction in the tem
 {extends file="foo"}
 ```
 
+Unlike Brainy 2 and Smarty 3, the value of `file` on the `{extends}` tag can be any expression, not just static values.
+
 After an `{extends}` tag, the following tags are valid:
 
 - `{strip}`
