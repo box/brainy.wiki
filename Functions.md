@@ -10,7 +10,7 @@ Assigns a value to a template variable.
 
 ```smarty
 {assign var="name" value="Matt"}
-{$name} = Matt
+{$name} {* Matt *}
 ```
 
 
