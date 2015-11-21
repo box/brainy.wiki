@@ -229,6 +229,11 @@ Template config has grown wild and is largely unused and unmaintained. The syste
 - Assignments within templates (via `{assign var="x" value=$foo}` or `{$x = $foo}`) bypass certain abstractions, resulting in better runtimes
 
 
+## Other Changes
+
+- `{extends}` can be passed any expression for its `file` argument, rather than just static values like in Brainy 2 and Smarty.
+
+
 ## Planned Changes
 
 - Templates can no longer be included from directories outside of the provided template directories.
