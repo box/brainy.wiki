@@ -4,11 +4,18 @@ The `$smarty` variable is a reserved variable in all templates. It stores inform
 
 ### block.child
 
-`$smarty.block.child` contains the block text for the child template. See [template inheritance](Template-Inheritance) for more.
+`$smarty.block.child` contains the block content from the child template. This is used with the `force` argument on a `{block}` tag.
 
-### block.parent
+```smarty
+{* child.tpl *}
+{extends 'parent.tpl'}
+{block 'text'}Content{/block}
 
-`$smarty.block.parent` contains the block text for the parent template. See [template inheritance](Template-Inheritance) for more.
+{* parent.tpl *}
+{block 'text' force=true}(({$smarty.block.child})){/block}
+```
+
+The above will produce the output `((Content))`.
 
 ### capture
 
