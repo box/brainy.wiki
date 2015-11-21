@@ -171,17 +171,6 @@ Brainy has been namespaced under the `\Box\Brainy` namespace. You should prefer 
 
 ### Plugin Loading
 
-#### Filter Plugins
-
-Object plugin syntax is removed:
-
-```php
-// Neither of these will work:
-$smarty->registerPlugin('filter', 'foo', [new MyObject, 'methodName']);
-$smarty->registerPlugin('filter', 'foo', ['MyObject', 'staticMethodName']);
-```
-
-
 #### Modifier Plugins
 
 Object plugin syntax is removed:
@@ -237,8 +226,3 @@ Template config has grown wild and is largely unused and unmaintained. The syste
 ## Planned Changes
 
 - Templates can no longer be included from directories outside of the provided template directories.
-
-### Block simplification
-
-- The `hide`, `prepend`, and `append` flags are removed from `{block}`.
-- If a `{block}` is encountered and the template is not a parent of another template (i.e., no template is `{extends}`-ing it), a syntax error will be raised.
