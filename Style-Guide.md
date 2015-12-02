@@ -6,7 +6,6 @@ The following is a guide for formatting templates.
 - Templates should use Unix LF (linefeed) line ending.
 - Templates should end with a single Unix LF (linefeed) character.
 - If [strict mode](Strict-Mode) is not enabled globally, templates should always begin with `{* set strict *}`.
-- Because templates are almost always rendered and returned to a browser, tabs should be used instead of spaces to minimize payload.
 - Templates should be wrapped in `{strip}` tags if possible.
 - If a template is wrapped in a `{strip}` tag, omit the closing `{/strip}`. `{strip}` tags do not need to be closed at the end of a template.
 - File names should use `kebab-case`
