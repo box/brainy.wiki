@@ -21,7 +21,7 @@ The following is a guide for formatting templates.
 
 ## Expressions
 
-All expressions should follow the [PSR-2 coding style guide for PHP](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md). An expression is any code inside curly braces. For example:
+All expressions should follow the [PSR-2 coding style guide for PHP](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md). An expression is any code inside curly braces. Additionally:
 
 - Variables should use `camelCase`
 - A single space should be used on either side of binary operators. `{1 + 2 * 3 / 4 > 5 && $foo}`
