@@ -9,6 +9,8 @@ The following is a guide for formatting templates.
 - Because templates are almost always rendered and returned to a browser, tabs should be used instead of spaces to minimize payload.
 - Templates should be wrapped in `{strip}` tags if possible.
 - If a template is wrapped in a `{strip}` tag, omit the closing `{/strip}`. `{strip}` tags do not need to be closed at the end of a template.
+- File names should use `kebab-case`
+- The preferred file extension for templates is `.tpl`
 
 
 ## Best Practices
