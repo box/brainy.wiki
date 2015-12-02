@@ -20,7 +20,7 @@ $brainy->assign('user', $user);
 
 When this code is run, it will result in the following:
 
-```php
+```html
 <div class="user">
   Welcome back, <script>alert("foo")</script>!
 </div>
@@ -41,7 +41,7 @@ Brainy includes the `|escape` modifier, which provides a straightforward way to 
 
 Escaping the output produces the following (correct) output:
 
-```php
+```html
 <div class="user">
   Welcome back, &lt;script&gt;alert(&quot;foo&quot;)&lt;/script&gt;!
 </div>
