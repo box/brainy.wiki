@@ -19,6 +19,7 @@ The following is a guide for formatting templates.
 - Only use `{function}` within a single template. Do not use a `{function}` defined in one template from another template.
 - Prefer `{call}` to the implicit function syntax. `{call name='foo'}` vs `{foo}`
 - Prefer to pass variables with `{include}` rather than relying on parent scope.
+- Do not indent code within a `{strip}` tag.
 
 
 ## Expressions
