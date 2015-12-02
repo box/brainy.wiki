@@ -16,6 +16,7 @@ The following is a guide for formatting templates.
 - Avoid using `{capture}`. Prefer `{assign}`, `{store}` and `{load}`, and `{include}`.
 - Only use `{function}` within a single template. Do not use a `{function}` defined in one template from another template.
 - Prefer `{call}` to the implicit function syntax. `{call name='foo'}` vs `{foo}`
+- Prefer to pass variables with `{include}` rather than relying on parent scope.
 
 
 ## Expressions
@@ -24,6 +25,7 @@ All expressions should follow the [PSR-2 coding style guide for PHP](https://git
 
 - Variables should use `camelCase`
 - A single space should be used on either side of binary operators. `{1 + 2 * 3 / 4 > 5 && $foo}`
+- Strings should use single quotes. Strings containing single quotes should use double quotes.
 
 
 ## Functions
