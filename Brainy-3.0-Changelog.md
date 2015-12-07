@@ -71,6 +71,9 @@
  - The `hide` option is removed, since it only nullifies the content of the `{block}`. There is no clear use case for this option.
  - `$smarty.block.parent` is removed. It's unclear what anyone was thinking when they implemented this. It's also unclear what happens if you use both `$smarty.block.parent` and `$smarty.block.child` in the same set of inherited templates, but the outcome is almost certainly going to be bad.
  - Previously, using `$smarty.block.*` inside a block would trigger the block to override its child. Now, a new argument must be explicitly passed to force the block to override its child: `{block name="foo" force}`
+- `Brainy::COMPILECHECK_CACHEMISS` is removed.
+- `$brainy->error_unassigned` is removed. Use safe lookups instead.
+- `$brainy->merge_compiled_includes` and `$brainy->inheritance_merge_compiled_includes` are removed. Inlining will be done automatically where appropriate going forward.
 
 
 ### Assigned Data Changes
