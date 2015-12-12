@@ -76,6 +76,32 @@
 - `$brainy->merge_compiled_includes` and `$brainy->inheritance_merge_compiled_includes` are removed. Inlining will be done automatically where appropriate going forward.
 
 
+### Array Assignment Changes
+
+Values that are deep-assigned into arrays will not persist into parent scopes, with some exceptions. Consider the following code:
+
+```smarty
+{* parent.tpl *}
+{$var = ['foo' => 'bar']}
+{include file='child.tpl'}
+{$var.foo}
+
+{* child.tpl *}
+{$var.foo = 'hello'}
+```
+
+In Brainy 2, the output would be `hello`. In Brainy 3, the value would be `bar`. Variables are no longer wrapped in objects in Brainy 3, meaning that arrays are copied instead of referenced (the default in PHP). The child template operates on a copy of the array in `$var`.
+
+The following are examples of where this may not apply:
+
+- The array was passed to Brainy as a reference
+- `Brainy::$default_assign_scope` is set to something like `Brainy::SCOPE_ROOT`
+- The assignment is done on a scope that is not `Brainy::SCOPE_LOCAL`
+- The `{include}` includes a `scope=''` parameter
+
+More cases may exist.
+
+
 ### Assigned Data Changes
 
 Creating a linked scope system is slow in PHP due to the way arrays work. This means that when a variable is assigned in an outer scope, it is copied into all child scopes. Previously, this copy process happened on the fly, leading to the following output:
@@ -219,13 +245,8 @@ Template config has grown wild and is largely unused and unmaintained. The syste
 - Templates that use lots of variables perform fewer allocations overall, leading to better memory usage and faster runtimes
 - Some lookups are compiled statically, improving the performance of variable lookups
 - Assignments within templates (via `{assign var="x" value=$foo}` or `{$x = $foo}`) bypass certain abstractions, resulting in better runtimes
-
+- The wrapper around variables has been removed, leading to a substantial decrease in garbage collection for variable-heavy templates.
 
 ## Other Changes
 
 - `{extends}` can be passed any expression for its `file` argument, rather than just static values like in Brainy 2 and Smarty.
-
-
-## Planned Changes
-
-- Templates can no longer be included from directories outside of the provided template directories.
