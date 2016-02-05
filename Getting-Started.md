@@ -18,26 +18,13 @@ Brainy's features include the following:
 
 Brainy requires an environment running the following:
 
-- PHP 5.3 or higher, or HHVM 3.1.0 or higher
+- PHP 5.4 or higher, or HHVM 3.1.0 or higher
 
 
 ### Basic Installation
 
 1. Compose Brainy into your project. To do this, add `box/brainy` to [your `composer.json` dependencies](https://getcomposer.org/doc/01-basic-usage.md#the-require-key) and run `composer install`.
-2. Require the `Smarty.class.php` file from the `/vendor/box/brainy/src/Brainy/` directory.
-
-   ```php
-   require('vendor/box/brainy/src/Brainy/Smarty.class.php');
-   ```
-   Note that support for comprehensive auto-loading and PHP namespaces is coming!
-
-3. Use Brainy just like you'd use Smarty!
-   
-   ```php
-   $smarty = new Smarty();
-   ```
-
-It is not recommended to update your `include_path` to include the Brainy source directory.
+2. Use `\Box\Brainy\Brainy` in your code.
 
 
 ### Doing More
