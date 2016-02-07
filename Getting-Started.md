@@ -29,7 +29,7 @@ Brainy requires an environment running the following:
 
 ### Doing More
 
-Once Brainy is in place, it should be usable by default. However, it may be necessary to update where Brainy pulls templates, puts compiled templates, and performs other actions. Each directory can be configured using the corresponding Smarty class property listed below.
+Once Brainy is in place, it should be usable by default. However, it may be necessary to update where Brainy pulls templates, puts compiled templates, and performs other actions. Each directory can be configured using the corresponding Brainy setter listed below.
 
 | Default Directory | Purpose | Setter |
 |---|---|---|
@@ -37,9 +37,3 @@ Once Brainy is in place, it should be usable by default. However, it may be nece
 | templates_c/ | Where compiled templates are stored | `$brainy->setCompileDir()` |
 
 Be sure to check whether you need to update the default directories. Also verify that your application has the correct permissions to access those directories.
-
-Permissions can be checked with the `testInstall()` method on the `Smarty` class.
-
-#### Permissions
-
-It is recommended that you `chown` the `templates_c/` and `cache/` directories to `nobody:nobody` and set the access rights for both directories to `770`.
