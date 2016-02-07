@@ -31,12 +31,10 @@ Brainy requires an environment running the following:
 
 Once Brainy is in place, it should be usable by default. However, it may be necessary to update where Brainy pulls templates, puts compiled templates, and performs other actions. Each directory can be configured using the corresponding Smarty class property listed below.
 
-| Default Directory | Purpose | Property | Setter |
-|---|---|---|---|
-| templates/ | Where templates are pulled from | `$smarty->template_dir` | `$smarty->setTemplateDir()` |
-| templates_c/ | Where compiled templates are stored | `$smarty->compile_dir` | `$smarty->setCompileDir()` |
-| configs/ | Where configuration is stored | `$smarty->config_dir` | `$smarty->setConfigDir()` |
-| cache/ | Where cached files are stored | `$smarty->cache_dir` | `$smarty->setCacheDir()` |
+| Default Directory | Purpose | Setter |
+|---|---|---|
+| templates/ | Where templates are pulled from | `$brainy->setTemplateDir()` |
+| templates_c/ | Where compiled templates are stored | `$brainy->setCompileDir()` |
 
 Be sure to check whether you need to update the default directories. Also verify that your application has the correct permissions to access those directories.
 
