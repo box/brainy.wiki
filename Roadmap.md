@@ -18,13 +18,23 @@ Planned breaking changes:
 - Removal of `SmartyBC` class
 
 
-## Past Releases
+## Previous Major Releases
 
-### 2.0.0
+### 3.2.0
 
-See the [Brainy 2.0 Changelog](Brainy-2.0-Changelog)
+Fix for source file updates not resulting in updates to compiled templates.
 
-- Compiled `{capture}` (performance)
+### 3.1.0
+
+Fix for crash on Windows when deleting files.
+
+### 3.0.0
+
+See the [Brainy 3.0 Changelog](Brainy-3.0-Changelog)
+
+### 2.2.0
+
+- `eval()` down to one usage
 
 ### 2.1.0
 
@@ -32,10 +42,8 @@ See the [Brainy 2.1 Changelog](Brainy-2.1-Changelog)
 
 - `eval()` down to two usages
 
-### 2.2.0
+### 2.0.0
 
-- `eval()` down to one usage
+See the [Brainy 2.0 Changelog](Brainy-2.0-Changelog)
 
-### 3.0.0
-
-See the [Brainy 3.0 Changelog](Brainy-3.0-Changelog)
+- Compiled `{capture}` (performance)
